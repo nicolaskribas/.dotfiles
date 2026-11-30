@@ -5,7 +5,7 @@ export PAGER=less
 READNULLCMD=$PAGER  # `< file` pages file in $PAGER instead of `more`
 export GPG_TTY=$TTY # let gpg/pass curses pinentry find the current terminal (TTY/SSH fallback)
 export LESS='--RAW-CONTROL-CHARS --use-color --ignore-case --incsearch --quit-if-one-screen --chop-long-lines --wordwrap --LONG-PROMPT --quit-on-intr --emouse=all --wheel-lines=3 --no-histdups --follow-name --exit-follow-on-close'
-export SYSTEMD_LESS="$LESS"
+export SYSTEMD_LESS=$LESS
 export MANPAGER='less --color=u+b' # underlined -> blue
 export MANROFFOPT='-P -c'          # to get colors: man passes -c flag to grotty through groff (-P)
 export MANOPT='--no-hyphenation'   # disable line-break hyphenation in man pages
@@ -341,14 +341,22 @@ bindkey -M vicmd '^r' redo             # this is the default, but the fzf plugin
 typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red'
 ZSH_HIGHLIGHT_STYLES[reserved-word]='bold'
+ZSH_HIGHLIGHT_STYLES[global-alias]='fg=blue'
 ZSH_HIGHLIGHT_STYLES[precommand]='fg=cyan,underline'
+ZSH_HIGHLIGHT_STYLES[commandseparator]='bold'
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]='bold'
+ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]='bold'
+ZSH_HIGHLIGHT_STYLES[arithmetic-expansion]='fg=15,bold'
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument]='fg=15'
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]='fg=15,bold'
 ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=green'
 ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=green'
 ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=green'
-ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]='fg=15' # zsh 5.9.2 can't reset to default fg over an outer region; palette 15 tracks dark/light themes
-ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]='fg=15'
-ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]='fg=15'
-ZSH_HIGHLIGHT_STYLES[redirection]='none'
+ZSH_HIGHLIGHT_STYLES[rc-quote]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[redirection]='bold'
 ZSH_HIGHLIGHT_STYLES[comment]='fg=white,italic' # italic is ignored in zsh 5.9.2, will activate natively in zsh 5.10
 ZSH_HIGHLIGHT_STYLES[arg0]='fg=cyan'
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

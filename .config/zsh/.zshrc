@@ -282,7 +282,7 @@ _set_exit_signal() {
 	local status_code=$? sig
 	_exit_signal=''
 	if ((status_code > 128)); then
-		sig=$(kill -l $status_code)
+		sig=$(kill -l $status_code) # kill -l over $signals (whose indices don't match RT signals)
 		[[ $sig != $status_code ]] && _exit_signal="|$sig"
 	fi
 }

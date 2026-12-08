@@ -1,0 +1,26 @@
+{
+  "enableArtifact": false,
+  "workflowKeywordTriggerEnabled": false,
+  "enabledPlugins": {
+    "astral@astral-sh": true,
+    "modern-python@trailofbits": true
+  },
+  "extraKnownMarketplaces": {
+    "astral-sh": {
+      "source": {
+        "source": "github",
+        "repo": "astral-sh/agent-plugins"
+      }
+    },
+    "trailofbits": {
+      "source": {
+        "source": "github",
+        "repo": "trailofbits/skills"
+      }
+    }
+  },
+  "promptSuggestionEnabled": false,
+  "theme": "auto",
+  "switchModelsOnFlag": false,
+  "fileCheckpointingEnabled": false
+}

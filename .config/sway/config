@@ -157,6 +157,9 @@ smart_borders on
 default_border pixel 4
 default_floating_border normal 4
 
+client.focused_inactive  #333333 #222222 #888888 #484e50 #5f676a
+client.focused_tab_title #4c7899 #285577 #ffffff
+
 seat seat0 hide_cursor 15000
 seat seat0 xcursor_theme Adwaita
 

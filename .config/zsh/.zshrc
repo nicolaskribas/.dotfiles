@@ -255,7 +255,7 @@ PROMPT=$'%{\e]133;P;k=i\a%}'${PROMPT}$'%{\e]133;B\a%}'   # mark primary prompt s
 PROMPT2=$'%{\e]133;P;k=s\a%}'${PROMPT2}$'%{\e]133;B\a%}' # mark secondary prompt start/end (OSC-133;P;k=s/B)
 RPROMPT=$'%{\e]133;P;k=r\a%}'${RPROMPT}$'%{\e]133;B\a%}' # mark right prompt start/end (OSC-133;P;k=r)
 
-zmodload zsh/datetime
+zmodload zsh/datetime zsh/system
 
 _restore_default_cursor_shape() { print -n '\e[0 q' >$TTY; }
 
@@ -319,7 +319,41 @@ _stop_exec_timer() {
 
 _set_window_title_prompt() { print -nP '\e]2;%n@%m%#\a' >$TTY; }
 
+_vcs_info_start() {
+	_vcs_info_cancel
+	[[ -o zle ]] || { vcs_info; return; }
+
+	exec {_vcs_info_fd}< <(vcs_info; print -r -- "$vcs_info_msg_0_") || return
+	_vcs_info_pid=$sysparams[procsubstpid]
+	zle -F $_vcs_info_fd _vcs_info_done || _vcs_info_cancel
+}
+
+_vcs_info_done() {
+	local fd=$1 info
+	if IFS= read -r -u $fd info && [[ $info != "$vcs_info_msg_0_" ]]; then
+		vcs_info_msg_0_=$info
+		zle .reset-prompt
+	fi
+
+	zle -F $fd
+	exec {fd}<&-
+	unset _vcs_info_fd _vcs_info_pid
+}
+
+_vcs_info_cancel() {
+	[[ ! -v _vcs_info_fd ]] && return
+
+	zle -F $_vcs_info_fd 2>/dev/null
+	exec {_vcs_info_fd}<&-
+	((_vcs_info_pid > 1)) && kill -- -$_vcs_info_pid $_vcs_info_pid 2>/dev/null # kill process group (subshell + git), or pid
+	unset _vcs_info_fd _vcs_info_pid
+}
+
+_vcs_info_clear() { vcs_info_msg_0_=''; }
+
 autoload -Uz add-zsh-hook
+add-zsh-hook chpwd _vcs_info_clear
+add-zsh-hook preexec _vcs_info_cancel
 add-zsh-hook preexec _restore_default_cursor_shape
 add-zsh-hook preexec _set_window_title_exec
 add-zsh-hook preexec _start_exec_timer
@@ -328,8 +362,9 @@ add-zsh-hook precmd _set_exit_signal
 add-zsh-hook precmd _stop_exec_timer
 add-zsh-hook precmd _set_window_title_prompt
 add-zsh-hook precmd ring
-add-zsh-hook precmd vcs_info
+add-zsh-hook precmd _vcs_info_start
 add-zsh-hook precmd _mark_command_end # zsh hands every precmd hook the command's $?, emit OSC-133;D/A right before PROMPT
+add-zsh-hook zshexit _vcs_info_cancel
 
 # --- Plugins ---
 FZF_CTRL_T_COMMAND='fd --hidden --type=dir --type=file --type=symlink'

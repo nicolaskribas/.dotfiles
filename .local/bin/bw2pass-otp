@@ -1,0 +1,62 @@
+#!/bin/bash
+
+set -Eeuo pipefail
+trap 'echo "$0: Error on line $LINENO: $BASH_COMMAND" >&2' ERR
+
+require_command() {
+	if ! command -v -- "$1" >/dev/null; then
+		echo "Error: '$1' command not found. Please install the package that provides '$1'" >&2
+		exit 1
+	fi
+}
+
+slugify() {
+	iconv -f UTF-8 -t ASCII//TRANSLIT//IGNORE <<<"$1" |
+		tr '[:upper:]' '[:lower:]' |
+		sed -E 's/[^a-z0-9]+/-/g; s/^-|-$//g'
+}
+
+extract_items() {
+	local -r json_file=$1
+	jq -r '.items[] | select(.login.totp | length > 0) | .name, .login.totp' "$json_file"
+}
+
+insert_otp() {
+	local -r name=$1
+	local -r totp=$2
+
+	local slug
+	slug=$(slugify "$name")
+	if [[ -z $slug ]]; then
+		echo "Error: could not create slug for '$name'" >&2
+		exit 1
+	fi
+
+	local -r pass_path=otp/$slug
+	printf '%s\n' "$totp" | pass otp insert -f "$pass_path" >/dev/null
+	printf '%s -> %s\n' "$name" "$pass_path"
+}
+
+main() {
+	if (($# != 1)); then
+		echo "Usage: ${0##*/} <export.json>" >&2
+		exit 1
+	fi
+
+	local -r json_file=$1
+	if [[ ! -f $json_file ]]; then
+		echo "Error: file not found: $json_file" >&2
+		exit 1
+	fi
+
+	require_command jq
+	require_command iconv
+	require_command pass
+
+	local name totp
+	extract_items "$json_file" | while IFS= read -r name && IFS= read -r totp; do
+		insert_otp "$name" "$totp"
+	done
+}
+
+main "$@"

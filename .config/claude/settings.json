@@ -22,5 +22,6 @@
   "promptSuggestionEnabled": false,
   "theme": "auto",
   "switchModelsOnFlag": false,
-  "fileCheckpointingEnabled": false
+  "fileCheckpointingEnabled": false,
+  "attribution": false
 }

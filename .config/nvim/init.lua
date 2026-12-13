@@ -17,10 +17,10 @@ opt.undofile = true -- save undo history between sessions
 opt.virtualedit = "block" -- allow placing the cursor where no character exist when in visual block
 opt.ignorecase = true
 opt.smartcase = true
-opt.gdefault = true -- substitute all matches in a line by default
 opt.wrap = false
 opt.linebreak = true -- use 'breakat' for determine when to wrap
 opt.breakindent = true
+opt.smoothscroll = true
 opt.spelllang = { "en_us" }
 opt.spellfile = {
 	vim.fn.stdpath "data" .. "/site/spell/common.utf-8.add",
@@ -31,29 +31,29 @@ opt.splitbelow = true
 opt.splitright = true
 opt.pumheight = 10
 opt.autocomplete = true
-opt.completeopt = { "fuzzy", "menuone", "noselect", "popup" }
+opt.completeopt = { "fuzzy", "menuone", "noselect", "popup", "preselect" }
 -- opt.shortmess:append "c"
 opt.wildmode = { "longest:full:lastused", "full" } -- complete until longest common string, then iterate over other matches, sort buffers by last used
 opt.path:append "**" -- recursive :find
 opt.grepprg = "rg --hidden --smart-case --vimgrep"
 opt.grepformat:prepend "%f:%l:%c:%m"
-opt.diffopt:append { "algorithm:histogram" }
+opt.diffopt:append { "algorithm:histogram", "linematch:60" }
 
 vim.diagnostic.config {
 	underline = false,
 	severity_sort = true,
-	jump = { on_jump = vim.diagnostic.open_float },
+	jump = {
+		on_jump = function(_, bufnr) vim.diagnostic.open_float { bufnr = bufnr, focus = false } end,
+	},
 	float = { source = "if_many" },
 }
-vim.cmd.colorscheme "default"
-vim.cmd.highlight "Comment gui=italic cterm=italic"
-vim.cmd.highlight "link @markup.link NONE"
-vim.cmd.highlight "link @markup.link.label Underlined" -- only underlines the label
+vim.api.nvim_set_hl(0, "Comment", { italic = true, cterm = { italic = true }, update = true })
+vim.api.nvim_set_hl(0, "@markup.link", {})
+vim.api.nvim_set_hl(0, "@markup.link.label", { link = "Underlined" }) -- only underlines the label
+require("vim._core.ui2").enable()
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-vim.g.netrw_banner = false
-vim.g.netrw_winsize = 20 -- 20%
 vim.g.tex_flavor = "latex" -- |ft-tex-plugin|
 
 local map = vim.keymap.set
@@ -65,9 +65,16 @@ map({ "n", "x" }, "k", function() return vim.v.count == 0 and "gk" or "k" end, {
 map({ "n", "x" }, "gj", "j")
 map({ "n", "x" }, "gk", "k")
 
+map("n", "-", "<Plug>(nvim-dir-up)")
+
 map("n", "<Leader>qd", vim.diagnostic.setqflist)
 map("n", "<Leader>qe", function() vim.diagnostic.setqflist { severity = vim.diagnostic.severity.ERROR } end)
 map("n", "<Leader>qw", function() vim.diagnostic.setqflist { severity = { min = vim.diagnostic.severity.WARN } } end)
+
+map({ "n", "x" }, "grf", function() vim.lsp.buf.format { async = true, timeout_ms = 5000 } end)
+map("n", "<Leader>wa", function() vim.lsp.buf.add_workspace_folder() end)
+map("n", "<Leader>wr", function() vim.lsp.buf.remove_workspace_folder() end)
+map("n", "<Leader>wl", function() vim.print(vim.lsp.buf.list_workspace_folders()) end)
 
 map({ "n", "x" }, "<Leader>", [["+]])
 
@@ -96,24 +103,18 @@ vim.api.nvim_create_autocmd("FileType", {
 	callback = function(args) pcall(vim.treesitter.start, args.buf) end,
 })
 
-vim.api.nvim_create_autocmd("TextYankPost", {
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
 	group = init,
-	callback = function() vim.hl.on_yank { on_visual = false } end,
+	callback = function() vim.hl.hl_op { on_visual = false } end,
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = init,
 	callback = function(args)
-		local client = vim.lsp.get_client_by_id(args.data.client_id)
+		local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
 		if client:supports_method "textDocument/completion" then
 			vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
 		end
-		local lsp = vim.lsp.buf
-		local opts = { buf = args.buf }
-		map({ "n", "x" }, "grf", function() lsp.format { timeout_ms = 5000 } end, opts)
-		map("n", "<Leader>wa", lsp.add_workspace_folder, opts)
-		map("n", "<Leader>wr", lsp.remove_workspace_folder, opts)
-		map("n", "<Leader>wl", function() print(vim.inspect(vim.lsp.buf.list_workspace_folders())) end, opts)
 	end,
 })
 
@@ -149,7 +150,7 @@ local languages = {
 	"comment",
 	"css",
 	"csv",
-	"diff",
+	"diff", -- bundled upstream in 0.13, remove once distro packages diff.so
 	"dockerfile",
 	"git_rebase",
 	"gitcommit",
@@ -190,6 +191,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.cmd.packadd "nvim.undotree"
 vim.cmd.packadd "nvim.difftool"
+vim.cmd.packadd "cfilter"
 
 vim.pack.add {
 	"https://github.com/nvim-treesitter/nvim-treesitter",
@@ -198,24 +200,6 @@ vim.pack.add {
 		version = vim.version.range "^v2.7.0",
 	},
 }
-
-vim.lsp.enable {
-	"rust_analyzer",
-	"clangd",
-	"bashls",
-	"marksman",
-	"ruff",
-	"ty",
-	"pyright",
-	"texlab",
-	"ltex_plus",
-	-- "vale_ls",
-	"sqruff",
-}
-
-vim.lsp.config("pyright", {
-	settings = { python = { pythonPath = ".venv/bin/python" } },
-})
 
 vim.lsp.config("texlab", {
 	settings = {
@@ -239,8 +223,8 @@ vim.lsp.config("texlab", {
 })
 
 local get_dict = function(lang, words)
-	local ok, lines = pcall(vim.fn.readfile, vim.fn.stdpath "data" .. "/site/spell/" .. lang .. ".utf-8.add")
-	return vim.list_extend(words or {}, ok and lines or {})
+	local path = vim.fs.joinpath(vim.fn.stdpath "data", "site/spell", lang .. ".utf-8.add")
+	return vim.list_extend(words or {}, vim.npcall(vim.fn.readfile, path) or {})
 end
 
 vim.lsp.config("ltex_plus", {
@@ -267,6 +251,19 @@ vim.lsp.config("ltex_plus", {
 		},
 	},
 })
+
+vim.lsp.enable {
+	"rust_analyzer",
+	"clangd",
+	"bashls",
+	"marksman",
+	"ruff",
+	"ty",
+	"texlab",
+	"ltex_plus",
+	-- "vale_ls",
+	"sqruff",
+}
 
 vim.schedule(function()
 	vim.pack.add { "https://github.com/ibhagwan/fzf-lua" }

@@ -19,7 +19,6 @@
 	m = merge
 [merge]
 	tool = nvimdiff
-	conflictstyle = zdiff3
 [init]
 	defaultBranch = main
 [diff]

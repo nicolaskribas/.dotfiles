@@ -184,11 +184,10 @@ zstyle ':completion:*:*:kill:*' menu yes select   # select on the first tab: pic
 zstyle ':completion:*:*:kill:*' force-list always # always show process table even with one match
 zstyle ':completion:*:*:*:*:processes' command 'ps -u $EUID -o pid,tty,stat,args -ww'
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
-zstyle ':completion:*:*:cd:*:directory-stack' menu yes select # select on the first tab: cd -<TAB> picks a stack entry
+zstyle ':completion:*:*:*:*:directory-stack' menu yes select # select on the first tab: cd -<TAB> picks a stack entry
 zstyle ':completion:*:*:cdr:*:*' menu yes select              # select on the first tab: cdr <TAB> picks a recent directory
 zstyle ':completion:*:cd:*' tag-order local-directories directory-stack path-directories
 zstyle ':completion:*:cd:*' ignore-parents parent pwd                             # cd ../<TAB> omits current directory
-zstyle ':completion:*:*:man:*' menu yes select                                    # select on the first tab: pick a page/section
 zstyle ':completion:*:manuals' separate-sections true                             # group man pages by section
 zstyle ':completion:*:manuals.*' insert-sections true                             # insert section number when completing a section-grouped page
 zstyle ':completion:*' select-prompt '%F{yellow}%M%f'                             # position in the menu (match/total) when it doesn't fit the screen

@@ -238,7 +238,7 @@ zstyle ':vcs_info:*' unstagedstr '%F{red}!%f'
 zstyle ':vcs_info:*' formats ' [%B%b%%b%c%u]'
 zstyle ':vcs_info:*' actionformats ' [%F{yellow}%a%f|%B%b%%b%c%u]'
 
-setopt prompt_subst
+setopt prompt_subst      # '%' in git branch names isn't escaped (rare)
 setopt transient_rprompt # remove RPROMPT from past lines, the terminal can't realign them on resize and they wrap to a new line when shrinking
 ZLE_RPROMPT_INDENT=0     # align RPROMPT flush with the right edge of the terminal
 
@@ -287,7 +287,7 @@ _set_exit_signal() {
 }
 
 _stop_exec_timer() {
-	[[ ! -v _exec_start_time ]] && return # timer never started
+	[[ ! -v _exec_start_time ]] && return # keep last command's elapsed time on empty enter (matches $?)
 
 	_exec_timer_formatted='' # clear prompt timer string
 

@@ -186,7 +186,14 @@ setopt complete_in_word  # do not jump to end of the word before completing
 setopt always_to_end     # move cursor to end of word after full completion inside a word
 setopt list_packed       # pack the completion list by using columns with different widths
 
-autoload -Uz compinit && compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
+autoload -Uz compinit
+() {
+	if [[ -s $1(#qNmh-24) ]]; then
+		compinit -C -d "$1"
+	else
+		compinit -d "$1" && touch "$1" && zcompile -UR "$1"
+	fi
+} "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
 zstyle ':completion:*' menu select                # select on the second tab
 zstyle ':completion:*:*:kill:*' menu yes select   # select on the first tab: pick a process
 zstyle ':completion:*:*:kill:*' force-list always # always show process table even with one match

@@ -1,4 +1,6 @@
 {
+  "attribution": false,
+  "model": "sonnet",
   "enableArtifact": false,
   "workflowKeywordTriggerEnabled": false,
   "enabledPlugins": {
@@ -23,5 +25,5 @@
   "theme": "auto",
   "switchModelsOnFlag": false,
   "fileCheckpointingEnabled": false,
-  "attribution": false
+  "advisorModel": "opus"
 }

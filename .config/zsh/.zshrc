@@ -209,7 +209,7 @@ zstyle ':completion:*:corrections' format '%F{yellow}%d (errors: %e)%f'   # ^Xc 
 zstyle ':completion:*:messages' format '%F{yellow}%d%f'
 zstyle ':completion:*:warnings' format '%F{red}No matches for%f %d'
 zstyle ':completion:*:functions' ignored-patterns '_*'
-zstyle '*' single-ignored show                    # display a lone ignored match without auto-inserting it
+zstyle ':completion:*' single-ignored show        # display a lone ignored match without auto-inserting it
 zstyle ':completion:*' special-dirs true          # complete . and .. (e.g. cd ..<TAB> -> cd ../)
 zstyle ':completion:*' squeeze-slashes true       # treat // as / instead of /*/
 zstyle ':completion:*:*:*:*:commands' rehash true # automatically rehash $PATH when completing commands
@@ -358,7 +358,6 @@ _vcs_info_cancel() {
 
 _vcs_info_clear() { vcs_info_msg_0_=''; }
 
-autoload -Uz add-zsh-hook
 add-zsh-hook chpwd _vcs_info_clear
 add-zsh-hook preexec _vcs_info_cancel
 add-zsh-hook preexec _restore_default_cursor_shape

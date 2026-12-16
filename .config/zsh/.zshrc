@@ -165,7 +165,7 @@ autoload -Uz edit-command-line && zle -N edit-command-line
 bindkey -M vicmd '^v' edit-command-line
 
 (($+aliases[run-help])) && unalias run-help # zsh defines `alias run-help=man` by default, which shadows the function
-autoload -Uz -- run-help ${^fpath}/run-help-*(N-.:t)
+autoload -Uz -- run-help ${^fpath}/run-help-^*.zwc(N-.:t)
 alias help='run-help'
 bindkey -M vicmd 'K' run-help # open help/manpage for command under buffer (like neovim's K)
 

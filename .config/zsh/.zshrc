@@ -103,6 +103,14 @@ if [[ -n "${terminfo[kcud1]}" ]]; then # down
 	bindkey -M vicmd "${terminfo[kcud1]}" down-line-or-beginning-search
 fi
 
+if [[ -n "${terminfo[kcub1]}" ]]; then # left
+	bindkey -M viins "${terminfo[kcub1]}" backward-char
+fi
+
+if [[ -n "${terminfo[kcuf1]}" ]]; then # right
+	bindkey -M viins "${terminfo[kcuf1]}" forward-char
+fi
+
 if [[ -n "${terminfo[kLFT5]}" ]]; then # ctrl-left
 	bindkey -M viins "${terminfo[kLFT5]}" backward-word
 	bindkey -M vicmd "${terminfo[kLFT5]}" backward-word

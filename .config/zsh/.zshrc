@@ -368,9 +368,9 @@ add-zsh-hook preexec _mark_command_start
 add-zsh-hook precmd _set_exit_signal
 add-zsh-hook precmd _stop_exec_timer
 add-zsh-hook precmd _set_window_title_prompt
-add-zsh-hook precmd ring
 add-zsh-hook precmd _vcs_info_start
 add-zsh-hook precmd _mark_command_end # zsh hands every precmd hook the command's $?, emit OSC-133;D/A right before PROMPT
+add-zsh-hook precmd ring
 add-zsh-hook zshexit _vcs_info_cancel
 
 # --- Plugins ---

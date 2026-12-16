@@ -322,7 +322,7 @@ _vcs_info_start() {
 	_vcs_info_cancel
 	[[ -o zle ]] || { vcs_info; return; }
 
-	exec {_vcs_info_fd}< <(vcs_info; print -r -- "$vcs_info_msg_0_") || return
+	exec {_vcs_info_fd}< <(GIT_OPTIONAL_LOCKS=0 vcs_info; print -r -- "$vcs_info_msg_0_") || return
 	_vcs_info_pid=$sysparams[procsubstpid]
 	zle -F $_vcs_info_fd _vcs_info_done || _vcs_info_cancel
 }

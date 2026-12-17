@@ -194,6 +194,9 @@ autoload -Uz compinit
 		compinit -d "$1" && touch "$1" && zcompile -UR "$1"
 	fi
 } "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
+zstyle ':completion:*' completer _complete _ignored _approximate
+zstyle ':completion:*:approximate*:*' original true # always offer original word alongside typo corrections
+zstyle -e ':completion:*:(approximate|correct):*' max-errors 'reply=("$(( ($#PREFIX+$#SUFFIX)/3 > 2 ? 2 : ($#PREFIX+$#SUFFIX)/3 )) numeric")'
 zstyle ':completion:*' menu select                # select on the second tab
 zstyle ':completion:*:*:kill:*' menu yes select   # select on the first tab: pick a process
 zstyle ':completion:*:*:kill:*' force-list always # always show process table even with one match
@@ -212,7 +215,7 @@ zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zcompcache"
 zstyle ':completion:*' group-name ''                                      # group completions by type
 zstyle ':completion:*:descriptions' format '%F{green}completing %B%d%b%f' # print groups type
-zstyle ':completion:*:corrections' format '%F{yellow}%d (errors: %e)%f'   # ^Xc (_correct_word) typo correction
+zstyle ':completion:*:corrections' format '%F{yellow}%d (errors: %e)%f'   # _approximate and ^Xc (_correct_word) typo correction
 zstyle ':completion:*:messages' format '%F{yellow}%d%f'
 zstyle ':completion:*:warnings' format '%F{red}No matches for%f %d'
 zstyle ':completion:*:functions' ignored-patterns '_*'

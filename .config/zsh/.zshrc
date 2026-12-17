@@ -221,7 +221,8 @@ zstyle ':completion:*' special-dirs true          # complete . and .. (e.g. cd .
 zstyle ':completion:*' squeeze-slashes true       # treat // as / instead of /*/
 zstyle ':completion:*:*:*:*:commands' rehash true # automatically rehash $PATH when completing commands
 zstyle ':completion:*' list-dirs-first true       # match ls --group-directories-first
-zstyle ':completion:*:(rm|kill|diff):*' ignore-line other # omit arguments already on the command line
+zstyle ':completion:*:(rm|kill|diff):*' ignore-line other           # omit arguments already on the command line
+zstyle ':completion:*:*:-subscript-:*' tag-order indexes parameters # complete array indexes before variable names
 
 # --- Cursor and Application Mode ---
 _zle_line_init() {

@@ -157,9 +157,11 @@ if [[ -n "${terminfo[knp]}" ]]; then # page down
 fi
 
 # completion menu
-bindkey -M menuselect '^[' vi-cmd-mode # esc: keep the selection and go to normal mode (unbound, it waited for and swallowed the next key)
-bindkey -M menuselect '^y' accept-line # accept the match (like enter, doesn't run the command)
-bindkey -M menuselect '^e' send-break  # cancel, restoring the command line from before the menu
+bindkey -M menuselect '^[' vi-cmd-mode                   # esc: keep the selection and go to normal mode (unbound, it waited for and swallowed the next key)
+bindkey -M menuselect '^y' accept-line                   # accept the match (like enter, doesn't run the command)
+bindkey -M menuselect '^e' send-break                    # cancel, restoring the command line from before the menu
+bindkey -M menuselect '^o' accept-and-infer-next-history # accept directory and immediately open menu inside it
+bindkey -M menuselect '^ ' accept-and-menu-complete      # insert match and stay in menu to pick more items
 
 autoload -Uz edit-command-line && zle -N edit-command-line
 bindkey -M vicmd '^v' edit-command-line

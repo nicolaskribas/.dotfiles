@@ -271,11 +271,10 @@ ZLE_RPROMPT_INDENT=0     # align RPROMPT flush with the right edge of the termin
 
 PROMPT='%n@%B%m%b %F{blue}%B%4~%b%f${vcs_info_msg_0_} %# ' # username, hostname, cwd, and git info
 
-RPROMPT='%(1j.%B&%b%F{blue}%j%f.)'                   # number of background jobs
-RPROMPT+='%(1j.${_exec_timer_formatted:+ }.)'        # space
-RPROMPT+='${_exec_timer_formatted}'                  # elapsed time
-RPROMPT+='%(?..%(1j. .${_exec_timer_formatted:+ }))' # space
-RPROMPT+='%(?..%B?%b%F{red}%?${_exit_signal}%f)'     # return code, plus signal name when one killed the command (130|INT)
+# %(1l. .) prepends a space only when preceding segments printed at least 1 char
+RPROMPT='%(1j.%B&%b%F{blue}%j%f.)'                                  # number of background jobs
+RPROMPT+='${_exec_timer_formatted:+%(1l. .)$_exec_timer_formatted}' # elapsed time
+RPROMPT+='%(?..%(1l. .)%B?%b%F{red}%?${_exit_signal}%f)'            # return code, plus signal name when one killed the command (130|INT)
 
 PROMPT=$'%{\e]133;P;k=i\a%}'${PROMPT}$'%{\e]133;B\a%}'   # mark primary prompt start/end
 PROMPT2=$'%{\e]133;P;k=s\a%}'${PROMPT2}$'%{\e]133;B\a%}' # mark secondary prompt start/end (OSC-133;P;k=s/B)

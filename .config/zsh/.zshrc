@@ -89,6 +89,8 @@ bindkey -M viins '^?' backward-delete-char # backspace, this is mapped to vi-bac
 bindkey -M viins '^h' backward-delete-char # this is mapped to vi-backward-delete-char by default
 bindkey -M viins '^w' backward-kill-word   # this is mapped to vi-backward-kill-word by default
 bindkey -M viins '^u' backward-kill-line   # this is mapped to vi-kill-line by default
+bindkey -M viins '^q' push-line-or-edit    # stash current line for next prompt, or pull PS2 into PS1
+bindkey -M vicmd '^q' push-line-or-edit
 
 autoload -Uz up-line-or-beginning-search && zle -N up-line-or-beginning-search
 autoload -Uz down-line-or-beginning-search && zle -N down-line-or-beginning-search

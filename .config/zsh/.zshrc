@@ -180,10 +180,9 @@ autoload -Uz bracketed-paste-url-magic && zle -N bracketed-paste bracketed-paste
 autoload -Uz url-quote-magic && zle -N self-insert url-quote-magic                         # quote URL characters (? & ...) as they are typed
 
 # yanks also go to the clipboard
-vi-yank() { zle .vi-yank && print -rn -- $CUTBUFFER | clip; }
-vi-yank-eol() { zle .vi-yank-eol && print -rn -- $CUTBUFFER | clip; }
-zle -N vi-yank
-zle -N vi-yank-eol
+_vi_yank_clip() { zle ".$WIDGET" && print -rn -- "$CUTBUFFER" | clip; }
+zle -N vi-yank _vi_yank_clip
+zle -N vi-yank-eol _vi_yank_clip
 bindkey -M vicmd 'Y' vi-yank-eol # yank to end of line, like neovim's Y
 bindkey -M visual 'Y' vi-yank
 

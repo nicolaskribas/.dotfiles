@@ -172,7 +172,7 @@ bindkey -M menuselect '^ ' accept-and-menu-complete      # insert match and stay
 autoload -Uz edit-command-line && zle -N edit-command-line
 bindkey -M vicmd '^v' edit-command-line
 
-(($+aliases[run-help])) && unalias run-help # zsh defines `alias run-help=man` by default, which shadows the function
+[[ -v aliases[run-help] ]] && unalias run-help # zsh defines `alias run-help=man` by default, which shadows the function
 autoload -Uz -- run-help ${^fpath}/run-help-^*.zwc(N-.:t)
 alias help=run-help
 bindkey -M vicmd 'K' run-help # open help/manpage for command under buffer (like neovim's K)
@@ -241,12 +241,12 @@ zstyle ':completion:*:manuals.*' insert-sections true # insert section number wh
 
 # --- Cursor and Application Mode ---
 _zle_line_init() {
-	(($+terminfo[smkx])) && echoti smkx >$TTY # enable terminal application mode
-	print -n '\e[5 q' >$TTY                   # starts with a blinking beam
+	[[ -v terminfo[smkx] ]] && echoti smkx >$TTY # enable terminal application mode
+	print -n '\e[5 q' >$TTY                      # starts with a blinking beam
 }
 
 # disable terminal application mode
-_zle_line_finish() { (($+terminfo[rmkx])) && echoti rmkx >$TTY; }
+_zle_line_finish() { if [[ -v terminfo[rmkx] ]]; then echoti rmkx >$TTY; fi; }
 
 _zle_keymap_select() {
 	case $KEYMAP in
@@ -299,21 +299,21 @@ _mark_command_start() {
 }
 
 _mark_command_end() {
-	local command_status=$?
+	local es=$?
 
-	[[ $_last_mark == A ]] && print -n '\e]133;D\a' >$TTY                    # emit an OSC-133;D sequence
-	[[ $_last_mark == C ]] && printf '\e]133;D;%d\a' "$command_status" >$TTY # emit an OSC-133;D sequence
+	[[ $_last_mark == A ]] && print -n '\e]133;D\a' >$TTY        # emit an OSC-133;D sequence
+	[[ $_last_mark == C ]] && printf '\e]133;D;%d\a' "$es" >$TTY # emit an OSC-133;D sequence
 
 	print -n '\e]133;A;cl=line\a' >$TTY
 	_last_mark=A
 }
 
 _set_exit_signal() {
-	local status_code=$? sig
+	local es=$? sig
 	_exit_signal=
-	if ((status_code > 128)); then
-		sig=$(kill -l "$status_code") # kill -l over $signals (whose indices don't match RT signals)
-		[[ $sig != "$status_code" ]] && _exit_signal="|$sig"
+	if ((es > 128)); then
+		sig=$(kill -l "$es") # kill -l over $signals (whose indices don't match RT signals)
+		[[ $sig != "$es" ]] && _exit_signal="|$sig"
 	fi
 }
 

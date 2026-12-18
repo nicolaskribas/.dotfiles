@@ -8,7 +8,7 @@ export LESS='--RAW-CONTROL-CHARS --use-color --ignore-case --incsearch --quit-if
 export SYSTEMD_LESS=$LESS
 export MANPAGER='less --color=u+b' # underlined -> blue
 export MANROFFOPT='-P -c'          # to get colors: man passes -c flag to grotty through groff (-P)
-export MANOPT='--no-hyphenation'   # disable line-break hyphenation in man pages
+export MANOPT=--no-hyphenation     # disable line-break hyphenation in man pages
 export FZF_DEFAULT_COMMAND='fd --type=dir --type=file --type=symlink'
 export FZF_DEFAULT_OPTS='--height=11 --reverse --info=inline-right --no-separator'
 eval "$(dircolors -b)" # sets `LS_COLORS` variable used in `ls` and for completion
@@ -71,7 +71,7 @@ zstyle ':chpwd:*' recent-dirs-file "${XDG_STATE_HOME:-$HOME/.local/state}/zsh-re
 # --- History ---
 HISTSIZE=1000000
 SAVEHIST=1000000
-HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zhistory"
+HISTFILE=${XDG_STATE_HOME:-$HOME/.local/state}/zhistory
 
 setopt extended_history        # save command's start/elapsed time to history file
 setopt inc_append_history_time # append commands to history file as they finish (to record elapsed time)
@@ -85,7 +85,7 @@ setopt hist_find_no_dups       # do not display duplicates of a line previously 
 zmodload zsh/complist
 bindkey -v    # use vi keymap
 KEYTIMEOUT=1  # reduce time waited reading multi-character key bindings (fixes escape delay when exiting insert mode)
-WORDCHARS='_' # match neovim's iskeyword ([A-Za-z0-9_]) so ^w stops at path/flag separators
+WORDCHARS=_  # match neovim's iskeyword ([A-Za-z0-9_]) so ^w stops at path/flag separators
 
 bindkey -M viins '^?' backward-delete-char # backspace, this is mapped to vi-backward-delete-char by default
 bindkey -M viins '^h' backward-delete-char # this is mapped to vi-backward-delete-char by default
@@ -98,65 +98,65 @@ bindkey -M viins ' ' magic-space           # expand history references (!!, !$) 
 autoload -Uz up-line-or-beginning-search && zle -N up-line-or-beginning-search
 autoload -Uz down-line-or-beginning-search && zle -N down-line-or-beginning-search
 
-if [[ -n "$terminfo[kcuu1]" ]]; then # up
+if [[ -n $terminfo[kcuu1] ]]; then # up
 	bindkey -M viins "$terminfo[kcuu1]" up-line-or-beginning-search
 	bindkey -M vicmd "$terminfo[kcuu1]" up-line-or-beginning-search
 fi
 
-if [[ -n "$terminfo[kcud1]" ]]; then # down
+if [[ -n $terminfo[kcud1] ]]; then # down
 	bindkey -M viins "$terminfo[kcud1]" down-line-or-beginning-search
 	bindkey -M vicmd "$terminfo[kcud1]" down-line-or-beginning-search
 fi
 
-if [[ -n "$terminfo[kcub1]" ]]; then # left
+if [[ -n $terminfo[kcub1] ]]; then # left
 	bindkey -M viins "$terminfo[kcub1]" backward-char
 fi
 
-if [[ -n "$terminfo[kcuf1]" ]]; then # right
+if [[ -n $terminfo[kcuf1] ]]; then # right
 	bindkey -M viins "$terminfo[kcuf1]" forward-char
 fi
 
-if [[ -n "$terminfo[kLFT5]" ]]; then # ctrl-left
+if [[ -n $terminfo[kLFT5] ]]; then # ctrl-left
 	bindkey -M viins "$terminfo[kLFT5]" backward-word
 	bindkey -M vicmd "$terminfo[kLFT5]" backward-word
 fi
 
-if [[ -n "$terminfo[kRIT5]" ]]; then # ctrl-right
+if [[ -n $terminfo[kRIT5] ]]; then # ctrl-right
 	bindkey -M viins "$terminfo[kRIT5]" forward-word
 	bindkey -M vicmd "$terminfo[kRIT5]" forward-word
 fi
 
-if [[ -n "$terminfo[kcbt]" ]]; then # shift-tab
+if [[ -n $terminfo[kcbt] ]]; then # shift-tab
 	bindkey -M viins "$terminfo[kcbt]" reverse-menu-complete
 	bindkey -M menuselect "$terminfo[kcbt]" reverse-menu-complete
 fi
 
-if [[ -n "$terminfo[khome]" ]]; then # home
+if [[ -n $terminfo[khome] ]]; then # home
 	bindkey -M viins "$terminfo[khome]" vi-beginning-of-line
 	bindkey -M vicmd "$terminfo[khome]" vi-beginning-of-line
 fi
 
-if [[ -n "$terminfo[kend]" ]]; then # end
+if [[ -n $terminfo[kend] ]]; then # end
 	bindkey -M viins "$terminfo[kend]" vi-end-of-line
 	bindkey -M vicmd "$terminfo[kend]" vi-end-of-line
 fi
 
-if [[ -n "$terminfo[kich1]" ]]; then # insert
+if [[ -n $terminfo[kich1] ]]; then # insert
 	bindkey -M viins "$terminfo[kich1]" overwrite-mode
 	bindkey -M vicmd "$terminfo[kich1]" vi-insert
 fi
 
-if [[ -n "$terminfo[kdch1]" ]]; then # delete
+if [[ -n $terminfo[kdch1] ]]; then # delete
 	bindkey -M viins "$terminfo[kdch1]" delete-char
 	bindkey -M vicmd "$terminfo[kdch1]" vi-delete-char
 fi
 
-if [[ -n "$terminfo[kpp]" ]]; then # page up
+if [[ -n $terminfo[kpp] ]]; then # page up
 	bindkey -M viins "$terminfo[kpp]" beginning-of-buffer-or-history
 	bindkey -M vicmd "$terminfo[kpp]" beginning-of-buffer-or-history
 fi
 
-if [[ -n "$terminfo[knp]" ]]; then # page down
+if [[ -n $terminfo[knp] ]]; then # page down
 	bindkey -M viins "$terminfo[knp]" end-of-buffer-or-history
 	bindkey -M vicmd "$terminfo[knp]" end-of-buffer-or-history
 fi
@@ -173,7 +173,7 @@ bindkey -M vicmd '^v' edit-command-line
 
 (($+aliases[run-help])) && unalias run-help # zsh defines `alias run-help=man` by default, which shadows the function
 autoload -Uz -- run-help ${^fpath}/run-help-^*.zwc(N-.:t)
-alias help='run-help'
+alias help=run-help
 bindkey -M vicmd 'K' run-help # open help/manpage for command under buffer (like neovim's K)
 
 autoload -Uz bracketed-paste-url-magic && zle -N bracketed-paste bracketed-paste-url-magic # quote pasted URLs
@@ -300,8 +300,8 @@ _mark_command_start() {
 _mark_command_end() {
 	local command_status=$?
 
-	[[ "$_last_mark" == A ]] && print -n '\e]133;D\a' >$TTY                     # emit an OSC-133;D sequence
-	[[ "$_last_mark" == C ]] && print -n '\e]133;D;'$command_status'\a' >$TTY # emit an OSC-133;D sequence
+	[[ $_last_mark == A ]] && print -n '\e]133;D\a' >$TTY                  # emit an OSC-133;D sequence
+	[[ $_last_mark == C ]] && print -n '\e]133;D;'$command_status'\a' >$TTY # emit an OSC-133;D sequence
 
 	print -n '\e]133;A;cl=line\a' >$TTY
 	_last_mark=A
@@ -309,7 +309,7 @@ _mark_command_end() {
 
 _set_exit_signal() {
 	local status_code=$? sig
-	_exit_signal=''
+	_exit_signal=
 	if ((status_code > 128)); then
 		sig=$(kill -l $status_code) # kill -l over $signals (whose indices don't match RT signals)
 		[[ $sig != $status_code ]] && _exit_signal="|$sig"
@@ -319,7 +319,7 @@ _set_exit_signal() {
 _stop_exec_timer() {
 	[[ ! -v _exec_start_time ]] && return # keep last command's elapsed time on empty enter (matches $?)
 
-	_exec_timer_formatted=''
+	_exec_timer_formatted=
 	local -i elapsed=$((EPOCHREALTIME - _exec_start_time))
 	unset _exec_start_time
 	((elapsed < 1)) && return
@@ -375,7 +375,7 @@ _vcs_info_cancel() {
 	unset _vcs_info_fd _vcs_info_pid
 }
 
-_vcs_info_clear() { vcs_info_msg_0_=''; }
+_vcs_info_clear() { vcs_info_msg_0_=; }
 
 add-zsh-hook chpwd _vcs_info_clear
 add-zsh-hook preexec _vcs_info_cancel
@@ -400,24 +400,24 @@ bindkey -M vicmd '^r' redo             # this is the default, but the fzf plugin
 
 # syntax highlighting plugin, should be sourced at the end
 typeset -A ZSH_HIGHLIGHT_STYLES
-ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red'
-ZSH_HIGHLIGHT_STYLES[reserved-word]='bold'
-ZSH_HIGHLIGHT_STYLES[global-alias]='fg=blue'
-ZSH_HIGHLIGHT_STYLES[precommand]='fg=cyan,underline'
-ZSH_HIGHLIGHT_STYLES[commandseparator]='bold'
-ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]='bold'
-ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]='bold'
-ZSH_HIGHLIGHT_STYLES[arithmetic-expansion]='fg=15,bold'
-ZSH_HIGHLIGHT_STYLES[back-quoted-argument]='fg=15'
-ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]='fg=15,bold'
-ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=green'
-ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=green'
-ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=green'
-ZSH_HIGHLIGHT_STYLES[rc-quote]='fg=blue'
-ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]='fg=blue'
-ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]='fg=blue'
-ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]='fg=blue'
-ZSH_HIGHLIGHT_STYLES[redirection]='bold'
-ZSH_HIGHLIGHT_STYLES[comment]='fg=white,italic' # italic is ignored in zsh 5.9.2, will activate natively in zsh 5.10
-ZSH_HIGHLIGHT_STYLES[arg0]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[unknown-token]=fg=red
+ZSH_HIGHLIGHT_STYLES[reserved-word]=bold
+ZSH_HIGHLIGHT_STYLES[global-alias]=fg=blue
+ZSH_HIGHLIGHT_STYLES[precommand]=fg=cyan,underline
+ZSH_HIGHLIGHT_STYLES[commandseparator]=bold
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]=bold
+ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]=bold
+ZSH_HIGHLIGHT_STYLES[arithmetic-expansion]=fg=15,bold
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument]=fg=15
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]=fg=15,bold
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]=fg=green
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]=fg=green
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]=fg=green
+ZSH_HIGHLIGHT_STYLES[rc-quote]=fg=blue
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]=fg=blue
+ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]=fg=blue
+ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]=fg=blue
+ZSH_HIGHLIGHT_STYLES[redirection]=bold
+ZSH_HIGHLIGHT_STYLES[comment]=fg=white,italic # italic is ignored in zsh 5.9.2, will activate natively in zsh 5.10
+ZSH_HIGHLIGHT_STYLES[arg0]=fg=cyan
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

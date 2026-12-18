@@ -98,67 +98,67 @@ bindkey -M viins ' ' magic-space           # expand history references (!!, !$) 
 autoload -Uz up-line-or-beginning-search && zle -N up-line-or-beginning-search
 autoload -Uz down-line-or-beginning-search && zle -N down-line-or-beginning-search
 
-if [[ -n "${terminfo[kcuu1]}" ]]; then # up
-	bindkey -M viins "${terminfo[kcuu1]}" up-line-or-beginning-search
-	bindkey -M vicmd "${terminfo[kcuu1]}" up-line-or-beginning-search
+if [[ -n "$terminfo[kcuu1]" ]]; then # up
+	bindkey -M viins "$terminfo[kcuu1]" up-line-or-beginning-search
+	bindkey -M vicmd "$terminfo[kcuu1]" up-line-or-beginning-search
 fi
 
-if [[ -n "${terminfo[kcud1]}" ]]; then # down
-	bindkey -M viins "${terminfo[kcud1]}" down-line-or-beginning-search
-	bindkey -M vicmd "${terminfo[kcud1]}" down-line-or-beginning-search
+if [[ -n "$terminfo[kcud1]" ]]; then # down
+	bindkey -M viins "$terminfo[kcud1]" down-line-or-beginning-search
+	bindkey -M vicmd "$terminfo[kcud1]" down-line-or-beginning-search
 fi
 
-if [[ -n "${terminfo[kcub1]}" ]]; then # left
-	bindkey -M viins "${terminfo[kcub1]}" backward-char
+if [[ -n "$terminfo[kcub1]" ]]; then # left
+	bindkey -M viins "$terminfo[kcub1]" backward-char
 fi
 
-if [[ -n "${terminfo[kcuf1]}" ]]; then # right
-	bindkey -M viins "${terminfo[kcuf1]}" forward-char
+if [[ -n "$terminfo[kcuf1]" ]]; then # right
+	bindkey -M viins "$terminfo[kcuf1]" forward-char
 fi
 
-if [[ -n "${terminfo[kLFT5]}" ]]; then # ctrl-left
-	bindkey -M viins "${terminfo[kLFT5]}" backward-word
-	bindkey -M vicmd "${terminfo[kLFT5]}" backward-word
+if [[ -n "$terminfo[kLFT5]" ]]; then # ctrl-left
+	bindkey -M viins "$terminfo[kLFT5]" backward-word
+	bindkey -M vicmd "$terminfo[kLFT5]" backward-word
 fi
 
-if [[ -n "${terminfo[kRIT5]}" ]]; then # ctrl-right
-	bindkey -M viins "${terminfo[kRIT5]}" forward-word
-	bindkey -M vicmd "${terminfo[kRIT5]}" forward-word
+if [[ -n "$terminfo[kRIT5]" ]]; then # ctrl-right
+	bindkey -M viins "$terminfo[kRIT5]" forward-word
+	bindkey -M vicmd "$terminfo[kRIT5]" forward-word
 fi
 
-if [[ -n "${terminfo[kcbt]}" ]]; then # shift-tab
-	bindkey -M viins "${terminfo[kcbt]}" reverse-menu-complete
-	bindkey -M menuselect "${terminfo[kcbt]}" reverse-menu-complete
+if [[ -n "$terminfo[kcbt]" ]]; then # shift-tab
+	bindkey -M viins "$terminfo[kcbt]" reverse-menu-complete
+	bindkey -M menuselect "$terminfo[kcbt]" reverse-menu-complete
 fi
 
-if [[ -n "${terminfo[khome]}" ]]; then # home
-	bindkey -M viins "${terminfo[khome]}" vi-beginning-of-line
-	bindkey -M vicmd "${terminfo[khome]}" vi-beginning-of-line
+if [[ -n "$terminfo[khome]" ]]; then # home
+	bindkey -M viins "$terminfo[khome]" vi-beginning-of-line
+	bindkey -M vicmd "$terminfo[khome]" vi-beginning-of-line
 fi
 
-if [[ -n "${terminfo[kend]}" ]]; then # end
-	bindkey -M viins "${terminfo[kend]}" vi-end-of-line
-	bindkey -M vicmd "${terminfo[kend]}" vi-end-of-line
+if [[ -n "$terminfo[kend]" ]]; then # end
+	bindkey -M viins "$terminfo[kend]" vi-end-of-line
+	bindkey -M vicmd "$terminfo[kend]" vi-end-of-line
 fi
 
-if [[ -n "${terminfo[kich1]}" ]]; then # insert
-	bindkey -M viins "${terminfo[kich1]}" overwrite-mode
-	bindkey -M vicmd "${terminfo[kich1]}" vi-insert
+if [[ -n "$terminfo[kich1]" ]]; then # insert
+	bindkey -M viins "$terminfo[kich1]" overwrite-mode
+	bindkey -M vicmd "$terminfo[kich1]" vi-insert
 fi
 
-if [[ -n "${terminfo[kdch1]}" ]]; then # delete
-	bindkey -M viins "${terminfo[kdch1]}" delete-char
-	bindkey -M vicmd "${terminfo[kdch1]}" vi-delete-char
+if [[ -n "$terminfo[kdch1]" ]]; then # delete
+	bindkey -M viins "$terminfo[kdch1]" delete-char
+	bindkey -M vicmd "$terminfo[kdch1]" vi-delete-char
 fi
 
-if [[ -n "${terminfo[kpp]}" ]]; then # page up
-	bindkey -M viins "${terminfo[kpp]}" beginning-of-buffer-or-history
-	bindkey -M vicmd "${terminfo[kpp]}" beginning-of-buffer-or-history
+if [[ -n "$terminfo[kpp]" ]]; then # page up
+	bindkey -M viins "$terminfo[kpp]" beginning-of-buffer-or-history
+	bindkey -M vicmd "$terminfo[kpp]" beginning-of-buffer-or-history
 fi
 
-if [[ -n "${terminfo[knp]}" ]]; then # page down
-	bindkey -M viins "${terminfo[knp]}" end-of-buffer-or-history
-	bindkey -M vicmd "${terminfo[knp]}" end-of-buffer-or-history
+if [[ -n "$terminfo[knp]" ]]; then # page down
+	bindkey -M viins "$terminfo[knp]" end-of-buffer-or-history
+	bindkey -M vicmd "$terminfo[knp]" end-of-buffer-or-history
 fi
 
 # completion menu
@@ -240,12 +240,12 @@ zstyle ':completion:*:manuals.*' insert-sections true # insert section number wh
 
 # --- Cursor and Application Mode ---
 _zle_line_init() {
-	((${+terminfo[smkx]})) && echoti smkx >$TTY # enable terminal application mode
-	print -n '\e[5 q' >$TTY                     # starts with a blinking beam
+	(($+terminfo[smkx])) && echoti smkx >$TTY # enable terminal application mode
+	print -n '\e[5 q' >$TTY                   # starts with a blinking beam
 }
 
 # disable terminal application mode
-_zle_line_finish() { ((${+terminfo[rmkx]})) && echoti rmkx >$TTY; }
+_zle_line_finish() { (($+terminfo[rmkx])) && echoti rmkx >$TTY; }
 
 _zle_keymap_select() {
 	case $KEYMAP in
@@ -273,16 +273,16 @@ setopt prompt_subst      # '%' in git branch names isn't escaped (rare)
 setopt transient_rprompt # remove RPROMPT from past lines, the terminal can't realign them on resize and they wrap to a new line when shrinking
 ZLE_RPROMPT_INDENT=0     # align RPROMPT flush with the right edge of the terminal
 
-PROMPT='%n@%B%m%b %F{blue}%B%4~%b%f${vcs_info_msg_0_} %# ' # username, hostname, cwd, and git info
+PROMPT='%n@%B%m%b %F{blue}%B%4~%b%f$vcs_info_msg_0_ %# ' # username, hostname, cwd, and git info
 
 # %(1l. .) prepends a space only when preceding segments printed at least 1 char
 RPROMPT='%(1j.%B&%b%F{blue}%j%f.)'                                  # number of background jobs
 RPROMPT+='${_exec_timer_formatted:+%(1l. .)$_exec_timer_formatted}' # elapsed time
-RPROMPT+='%(?..%(1l. .)%B?%b%F{red}%?${_exit_signal}%f)'            # return code, plus signal name when one killed the command (130|INT)
+RPROMPT+='%(?..%(1l. .)%B?%b%F{red}%?$_exit_signal%f)'              # return code, plus signal name when one killed the command (130|INT)
 
-PROMPT=$'%{\e]133;P;k=i\a%}'${PROMPT}$'%{\e]133;B\a%}'   # mark primary prompt start/end
-PROMPT2=$'%{\e]133;P;k=s\a%}'${PROMPT2}$'%{\e]133;B\a%}' # mark secondary prompt start/end (OSC-133;P;k=s/B)
-RPROMPT=$'%{\e]133;P;k=r\a%}'${RPROMPT}$'%{\e]133;B\a%}' # mark right prompt start/end (OSC-133;P;k=r)
+PROMPT=$'%{\e]133;P;k=i\a%}'$PROMPT$'%{\e]133;B\a%}'   # mark primary prompt start/end
+PROMPT2=$'%{\e]133;P;k=s\a%}'$PROMPT2$'%{\e]133;B\a%}' # mark secondary prompt start/end (OSC-133;P;k=s/B)
+RPROMPT=$'%{\e]133;P;k=r\a%}'$RPROMPT$'%{\e]133;B\a%}' # mark right prompt start/end (OSC-133;P;k=r)
 
 zmodload zsh/datetime zsh/system
 
@@ -301,7 +301,7 @@ _mark_command_end() {
 	local command_status=$?
 
 	[[ "$_last_mark" == A ]] && print -n '\e]133;D\a' >$TTY                     # emit an OSC-133;D sequence
-	[[ "$_last_mark" == C ]] && print -n '\e]133;D;'${command_status}'\a' >$TTY # emit an OSC-133;D sequence
+	[[ "$_last_mark" == C ]] && print -n '\e]133;D;'$command_status'\a' >$TTY # emit an OSC-133;D sequence
 
 	print -n '\e]133;A;cl=line\a' >$TTY
 	_last_mark=A
@@ -334,7 +334,7 @@ _stop_exec_timer() {
 		format=${m}m${s}s
 	fi
 
-	_exec_timer_formatted="%B~%b%F{yellow}${format}%f"
+	_exec_timer_formatted="%B~%b%F{yellow}$format%f"
 }
 
 _set_window_title_prompt() { print -nP '\e]2;%n@%m%#\a' >$TTY; }

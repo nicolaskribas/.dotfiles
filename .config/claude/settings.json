@@ -1,6 +1,10 @@
 {
   "attribution": false,
-  "model": "sonnet",
+  "permissions": {
+    "defaultMode": "plan"
+  },
+  "model": "opusplan",
+  "showClearContextOnPlanAccept": true,
   "enableArtifact": false,
   "workflowKeywordTriggerEnabled": false,
   "enabledPlugins": {
@@ -21,9 +25,16 @@
       }
     }
   },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    }
+  },
   "promptSuggestionEnabled": false,
   "theme": "auto",
   "switchModelsOnFlag": false,
-  "fileCheckpointingEnabled": false,
-  "advisorModel": "opus"
+  "fileCheckpointingEnabled": false
 }

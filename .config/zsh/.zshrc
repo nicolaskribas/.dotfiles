@@ -40,10 +40,11 @@ man() { MANWIDTH=${MANWIDTH:-$((COLUMNS > 80 ? 80 : COLUMNS))} command man "$@";
 
 ssh-copy-current-terminfo() { infocmp -x | ssh "$@" -- 'tic -x -'; }
 
+# copy stdin to the terminal's clipboard (OSC 52)
 clip() {
 	local data
-	data=$(base64 --wrap=0) && print -rn -- $'\e]52;c;'$data$'\a' >$TTY
-} # copy stdin to the terminal's clipboard (OSC 52)
+	data=$(base64 --wrap=0) && printf '\e]52;c;%s\a' "$data" >$TTY
+}
 
 # --- Misc ---
 setopt extended_glob
@@ -288,7 +289,7 @@ zmodload zsh/datetime zsh/system
 
 _restore_default_cursor_shape() { print -n '\e[0 q' >$TTY; }
 
-_set_window_title_exec() { print -rn -- $'\e]2;'"${(V)1}"$'\a' >$TTY; }
+_set_window_title_exec() { printf '\e]2;%s\a' "${(V)1}" >$TTY; }
 
 _start_exec_timer() { _exec_start_time=$EPOCHREALTIME; }
 
@@ -300,8 +301,8 @@ _mark_command_start() {
 _mark_command_end() {
 	local command_status=$?
 
-	[[ $_last_mark == A ]] && print -n '\e]133;D\a' >$TTY                  # emit an OSC-133;D sequence
-	[[ $_last_mark == C ]] && print -n '\e]133;D;'$command_status'\a' >$TTY # emit an OSC-133;D sequence
+	[[ $_last_mark == A ]] && print -n '\e]133;D\a' >$TTY                    # emit an OSC-133;D sequence
+	[[ $_last_mark == C ]] && printf '\e]133;D;%d\a' "$command_status" >$TTY # emit an OSC-133;D sequence
 
 	print -n '\e]133;A;cl=line\a' >$TTY
 	_last_mark=A
@@ -342,7 +343,7 @@ _set_window_title_prompt() { print -nP '\e]2;%n@%m%#\a' >$TTY; }
 _report_cwd() {
 	emulate -L zsh -o no_multibyte -o extended_glob
 	local MATCH MBEGIN MEND
-	print -rn -- $'\e]7;file://'$HOST${PWD//(#m)[^a-zA-Z0-9\/_.~-]/%${(l:2::0:)$(([##16]#MATCH))}}$'\a' >$TTY
+	printf '\e]7;file://%s%s\a' "$HOST" "${PWD//(#m)[^a-zA-Z0-9\/_.~-]/%${(l:2::0:)$(([##16]#MATCH))}}" >$TTY
 }
 
 _vcs_info_start() {

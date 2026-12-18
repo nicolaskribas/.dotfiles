@@ -197,7 +197,7 @@ autoload -Uz compinit
 	if [[ -s $1(#qNmh-24) ]]; then
 		compinit -C -d "$1"
 	else
-		compinit -d "$1" && touch "$1" && zcompile -UR "$1"
+		compinit -d "$1" && touch -- "$1" && zcompile -UR -- "$1"
 	fi
 } "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
 zstyle ':completion:*' completer _complete _ignored _approximate
@@ -311,8 +311,8 @@ _set_exit_signal() {
 	local status_code=$? sig
 	_exit_signal=
 	if ((status_code > 128)); then
-		sig=$(kill -l $status_code) # kill -l over $signals (whose indices don't match RT signals)
-		[[ $sig != $status_code ]] && _exit_signal="|$sig"
+		sig=$(kill -l "$status_code") # kill -l over $signals (whose indices don't match RT signals)
+		[[ $sig != "$status_code" ]] && _exit_signal="|$sig"
 	fi
 }
 
@@ -351,17 +351,17 @@ _vcs_info_start() {
 
 	exec {_vcs_info_fd}< <(GIT_OPTIONAL_LOCKS=0 vcs_info; print -r -- "$vcs_info_msg_0_") || return
 	_vcs_info_pid=$sysparams[procsubstpid]
-	zle -F $_vcs_info_fd _vcs_info_done || _vcs_info_cancel
+	zle -F "$_vcs_info_fd" _vcs_info_done || _vcs_info_cancel
 }
 
 _vcs_info_done() {
 	local fd=$1 info
-	if IFS= read -r -u $fd info && [[ $info != "$vcs_info_msg_0_" ]]; then
+	if IFS= read -r -u "$fd" info && [[ $info != "$vcs_info_msg_0_" ]]; then
 		vcs_info_msg_0_=$info
 		zle .reset-prompt
 	fi
 
-	zle -F $fd
+	zle -F "$fd"
 	exec {fd}<&-
 	unset _vcs_info_fd _vcs_info_pid
 }
@@ -369,9 +369,9 @@ _vcs_info_done() {
 _vcs_info_cancel() {
 	[[ ! -v _vcs_info_fd ]] && return
 
-	zle -F $_vcs_info_fd 2>/dev/null
+	zle -F "$_vcs_info_fd" 2>/dev/null
 	exec {_vcs_info_fd}<&-
-	((_vcs_info_pid > 1)) && kill -- -$_vcs_info_pid $_vcs_info_pid 2>/dev/null # kill process group (subshell + git), or pid
+	((_vcs_info_pid > 1)) && kill -- "-$_vcs_info_pid" "$_vcs_info_pid" 2>/dev/null # kill process group (subshell + git), or pid
 	unset _vcs_info_fd _vcs_info_pid
 }
 

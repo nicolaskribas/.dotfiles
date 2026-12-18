@@ -20,6 +20,8 @@ alias rm='rm -Iv'
 alias ls='ls -v --group-directories-first --color=auto --hyperlink=auto' # version sort: dirs, then hidden, then uppercase, then lowercase; file2 before file10
 alias la='ls -A'
 alias ll='ls -alh'
+alias grep='grep --color=auto'
+alias diff='diff --color=auto'
 alias ip='ip -color=auto'
 alias ss='ss --numeric --no-queues'
 alias sudo='sudo '                 # expand command passed to sudo if it is an alias

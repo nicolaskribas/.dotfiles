@@ -314,31 +314,22 @@ _set_exit_signal() {
 _stop_exec_timer() {
 	[[ ! -v _exec_start_time ]] && return # keep last command's elapsed time on empty enter (matches $?)
 
-	_exec_timer_formatted='' # clear prompt timer string
-
-	# consume start time to calculate elapsed time
+	_exec_timer_formatted=''
 	local -i elapsed=$((EPOCHREALTIME - _exec_start_time))
 	unset _exec_start_time
+	((elapsed < 1)) && return
 
-	((elapsed < 1)) && return # don't show times under one second
-
-	local -i d=$((elapsed / 60 / 60 / 24))
-	local -i h=$((elapsed / 60 / 60 % 24))
-	local -i m=$((elapsed / 60 % 60))
-	local -i s=$((elapsed % 60))
-
-	local format
+	local -i d=$((elapsed / 86400)) h=$((elapsed / 3600 % 24)) m=$((elapsed / 60 % 60)) s=$((elapsed % 60))
+	local format=${s}s
 	if ((d)); then
 		format=${d}d${h}h
 	elif ((h)); then
 		format=${h}h${m}m
 	elif ((m)); then
 		format=${m}m${s}s
-	else
-		format=${s}s
 	fi
 
-	_exec_timer_formatted='%B~%b%F{yellow}'$format'%f'
+	_exec_timer_formatted="%B~%b%F{yellow}${format}%f"
 }
 
 _set_window_title_prompt() { print -nP '\e]2;%n@%m%#\a' >$TTY; }

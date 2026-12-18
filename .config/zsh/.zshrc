@@ -203,35 +203,40 @@ autoload -Uz compinit
 zstyle ':completion:*' completer _complete _ignored _approximate
 zstyle ':completion:*:approximate*:*' original true # always offer original word alongside typo corrections
 zstyle -e ':completion:*:(approximate|correct):*' max-errors 'reply=("$(( ($#PREFIX+$#SUFFIX)/3 > 2 ? 2 : ($#PREFIX+$#SUFFIX)/3 )) numeric")'
-zstyle ':completion:*' menu select                # select on the second tab
-zstyle ':completion:*:*:kill:*' menu yes select   # select on the first tab: pick a process
-zstyle ':completion:*:*:kill:*' force-list always # always show process table even with one match
-zstyle ':completion:*:*:*:*:processes' command 'ps -u $EUID -o pid,tty,stat,args -ww'
-zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
-zstyle ':completion:*:*:*:*:directory-stack' menu yes select # select on the first tab: cd -<TAB> picks a stack entry
-zstyle ':completion:*:*:cdr:*:*' menu yes select              # select on the first tab: cdr <TAB> picks a recent directory
-zstyle ':completion:*:cd:*' tag-order local-directories directory-stack path-directories
-zstyle ':completion:*:cd:*' ignore-parents parent pwd                             # cd ../<TAB> omits current directory
-zstyle ':completion:*:manuals' separate-sections true                             # group man pages by section
-zstyle ':completion:*:manuals.*' insert-sections true                             # insert section number when completing a section-grouped page
-zstyle ':completion:*' select-prompt '%F{yellow}%M%f'                             # position in the menu (match/total) when it doesn't fit the screen
 zstyle ':completion:*' matcher-list '' 'm:{[:lower:]}={[:upper:]}' '+l:|=* r:|=*' # exact, then smart-case, then substring completion
-zstyle ':completion:*:default' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zcompcache"
+
+zstyle ':completion:*' menu select                                        # select on the second tab
+zstyle ':completion:*' select-prompt '%F{yellow}%M%f'                     # position in the menu (match/total) when it doesn't fit the screen
+zstyle ':completion:*:default' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' list-dirs-first true                               # match ls --group-directories-first
 zstyle ':completion:*' group-name ''                                      # group completions by type
 zstyle ':completion:*:descriptions' format '%F{green}completing %B%d%b%f' # print groups type
 zstyle ':completion:*:corrections' format '%F{yellow}%d (errors: %e)%f'   # _approximate and ^Xc (_correct_word) typo correction
 zstyle ':completion:*:messages' format '%F{yellow}%d%f'
 zstyle ':completion:*:warnings' format '%F{red}No matches for%f %d'
+
+zstyle ':completion:*' single-ignored show                          # display a lone ignored match without auto-inserting it
+zstyle ':completion:*' special-dirs true                            # complete . and .. (e.g. cd ..<TAB> -> cd ../)
+zstyle ':completion:*' squeeze-slashes true                         # treat // as / instead of /*/
+zstyle ':completion:*:*:*:*:commands' rehash true                   # automatically rehash $PATH when completing commands
 zstyle ':completion:*:functions' ignored-patterns '_*'
-zstyle ':completion:*' single-ignored show        # display a lone ignored match without auto-inserting it
-zstyle ':completion:*' special-dirs true          # complete . and .. (e.g. cd ..<TAB> -> cd ../)
-zstyle ':completion:*' squeeze-slashes true       # treat // as / instead of /*/
-zstyle ':completion:*:*:*:*:commands' rehash true # automatically rehash $PATH when completing commands
-zstyle ':completion:*' list-dirs-first true       # match ls --group-directories-first
-zstyle ':completion:*:(rm|kill|diff):*' ignore-line other           # omit arguments already on the command line
 zstyle ':completion:*:*:-subscript-:*' tag-order indexes parameters # complete array indexes before variable names
+zstyle ':completion:*:(rm|kill|diff):*' ignore-line other           # omit arguments already on the command line
+
+zstyle ':completion:*:cd:*' tag-order local-directories directory-stack path-directories
+zstyle ':completion:*:cd:*' ignore-parents parent pwd        # cd ../<TAB> omits current directory
+zstyle ':completion:*:*:*:*:directory-stack' menu yes select # select on the first tab: cd -<TAB> picks a stack entry
+zstyle ':completion:*:*:cdr:*:*' menu yes select             # select on the first tab: cdr <TAB> picks a recent directory
+
+zstyle ':completion:*:*:kill:*' menu yes select   # select on the first tab: pick a process
+zstyle ':completion:*:*:kill:*' force-list always # always show process table even with one match
+zstyle ':completion:*:*:*:*:processes' command 'ps -u $EUID -o pid,tty,stat,args -ww'
+zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
+
+zstyle ':completion:*:manuals' separate-sections true # group man pages by section
+zstyle ':completion:*:manuals.*' insert-sections true # insert section number when completing a section-grouped page
 
 # --- Cursor and Application Mode ---
 _zle_line_init() {
@@ -388,7 +393,7 @@ add-zsh-hook precmd ring
 add-zsh-hook zshexit _vcs_info_cancel
 
 # --- Plugins ---
-FZF_CTRL_T_COMMAND='fd --hidden --type=dir --type=file --type=symlink'
+FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND --hidden"
 FZF_ALT_C_COMMAND='fd --hidden --type=dir'
 source /usr/share/fzf/key-bindings.zsh # set <C-R>, <C-T> and <A-C> bindings that use fzf for selecting things
 bindkey -M vicmd '^r' redo             # this is the default, but the fzf plugin changes it, so we change it back

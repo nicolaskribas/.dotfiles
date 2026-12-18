@@ -91,6 +91,7 @@ bindkey -M viins '^w' backward-kill-word   # this is mapped to vi-backward-kill-
 bindkey -M viins '^u' backward-kill-line   # this is mapped to vi-kill-line by default
 bindkey -M viins '^q' push-line-or-edit    # stash current line for next prompt, or pull PS2 into PS1
 bindkey -M vicmd '^q' push-line-or-edit
+bindkey -M viins ' ' magic-space           # expand history references (!!, !$) inline on space
 
 autoload -Uz up-line-or-beginning-search && zle -N up-line-or-beginning-search
 autoload -Uz down-line-or-beginning-search && zle -N down-line-or-beginning-search

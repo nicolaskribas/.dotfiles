@@ -42,6 +42,7 @@ source=(
 	pacman-networkd-reload.hook
 	pacman.conf
 	makepkg-no-debug.conf
+	tmpfiles-pacman-download.conf
 
 	# shared
 	networkd-ether.network
@@ -260,6 +261,7 @@ package_base-system() {
 	install -Dm0644 pacman-networkd-reload.hook "$pkgdir"/etc/pacman.d/hooks/networkd-reload.hook
 	install -Dm0644 pacman.conf "$pkgdir"/etc/pacman.conf
 	install -Dm0644 makepkg-no-debug.conf "$pkgdir"/etc/makepkg.conf.d/no-debug.conf
+	install -Dm0644 tmpfiles-pacman-download.conf "$pkgdir"/etc/tmpfiles.d/pacman-download.conf
 }
 
 package_kahve-system() {

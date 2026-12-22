@@ -65,15 +65,6 @@ if ((number_of_pending_updates >= 1)); then
 	separator
 fi
 
-if yn "update AUR packages?"; then
-	# uninstalled AUR packages stay in [custom] to be reinstalled; don't rebuild them
-	aur sync --upgrades --clean --ignore-file=<(pacman -Sl custom | awk '!/\[installed/ {print $2}')
-	# remove downloaded sources left in the clones; directories (VCS clones) and tracked files are kept
-	find "${AURDEST:-${XDG_CACHE_HOME:-${HOME}/.cache}/aurutils/sync}" -mindepth 2 -maxdepth 2 -name .git -execdir git clean -xfq \;
-fi
-
-separator
-
 number_of_pac_files="$(pacdiff --output | wc --lines)"
 if ((number_of_pac_files >= 1)); then
 	yn "${number_of_pac_files} .pac* files need to be handled. run pacdiff?" && pacdiff --sudo --threeway
@@ -89,6 +80,38 @@ if ((number_orphan_packages >= 1)); then
 
 	separator
 fi
+
+aurdest="${AURDEST:-${XDG_CACHE_HOME:-${HOME}/.cache}/aurutils/sync}"
+
+# purge uninstalled packages from [custom]; see "aur-remove" in aur(1)
+# assigned first so that a failing command stops the script before anything is
+# deleted; set -e does not see failures inside <(...)
+in_repo="$(aur repo --list --quiet | sort)"
+installed="$(pacman -Qq | sort)"
+# printf, not echo: an empty list must not become one empty package name
+mapfile -t uninstalled < <(comm -23 <(printf '%s' "${in_repo}") <(printf '%s' "${installed}"))
+if ((${#uninstalled[@]})); then
+	echo "purging uninstalled AUR packages: ${uninstalled[*]}"
+	repo-remove /var/cache/pacman/custompkgs/custom.db.tar.gz "${uninstalled[@]}"
+	paccache --remove --keep 0 --cachedir /var/cache/pacman/custompkgs "${uninstalled[@]}"
+	sudo pacsync custom
+	separator
+fi
+
+# delete clones whose package base is no longer in [custom]
+bases="$(aur repo --field base | sort -u)"
+comm -23 <(find "${aurdest}" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort) <(echo "${bases}") | while read -r base; do
+	rm -rf -- "${aurdest:?}/${base}"
+done
+
+if yn "update AUR packages?"; then
+	# or-true: user may cancel at the build file review, then aur returns nonzero code
+	aur sync --upgrades --clean || true
+	# remove downloaded sources left in the clones; directories (VCS clones) and tracked files are kept
+	find "${aurdest}" -mindepth 2 -maxdepth 2 -name .git -execdir git clean -xfq \;
+fi
+
+separator
 
 if yn 'update rust?'; then
 	rustup self upgrade-data

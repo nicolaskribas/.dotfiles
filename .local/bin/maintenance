@@ -122,14 +122,6 @@ fi
 
 separator
 
-number_packages_need_rebuilt="$(checkrebuild | wc --lines)"
-if ((number_packages_need_rebuilt >= 1)); then
-	echo "${number_packages_need_rebuilt} packages need to be rebuilt"
-	checkrebuild -v
-
-	separator
-fi
-
 fwupdmgr refresh --force 1>/dev/null 2>/dev/null
 number_devices_with_firmware_updates="$(fwupdmgr get-updates --json | jq '.Devices | length')"
 if ((number_devices_with_firmware_updates >= 1)); then

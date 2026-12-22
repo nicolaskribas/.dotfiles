@@ -12,5 +12,6 @@ enable tailscaled.service
 
 enable reflector.timer
 enable flatpak-update.timer
+enable paccache.timer
 
 enable cups.socket

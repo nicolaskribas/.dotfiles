@@ -46,8 +46,8 @@ yn 'show pacreport?' && sudo pacreport --missing-files | less
 
 separator
 
-# paccache-2.hook keeps one cached version of every uninstalled package, so a
-# removed package can be reinstalled from the cache until it's deleted here
+# paccache.timer keeps three cached versions of every package, uninstalled ones
+# too, so a removed package can be reinstalled from the cache until it's deleted here
 # or-true: grep returns 1 when there is nothing to delete
 uninstalled_cache_size="$(paccache --dryrun --nocolor --uninstalled --keep 0 --cachedir /var/cache/pacman/pkg 2>&1 | grep -Po 'disk space saved: \K[^)]+' || true)"
 if [ -n "${uninstalled_cache_size}" ]; then

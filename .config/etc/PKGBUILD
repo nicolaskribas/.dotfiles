@@ -35,9 +35,6 @@ source=(
 	reflector.conf
 	sudoers
 	pacman-dashbinsh.hook
-	pacman-paccache-1.hook
-	pacman-paccache-2.hook
-	pacman-paccache-3.hook
 	pacman-systemd-boot.hook
 	pacman-networkd-reload.hook
 	pacman.conf
@@ -254,9 +251,6 @@ package_base-system() {
 	install -Dm0440 sudoers "$pkgdir"/etc/sudoers.d/10-defaults
 
 	install -Dm0644 pacman-dashbinsh.hook "$pkgdir"/etc/pacman.d/hooks/dashbinsh.hook
-	install -Dm0644 pacman-paccache-1.hook "$pkgdir"/etc/pacman.d/hooks/paccache-1.hook
-	install -Dm0644 pacman-paccache-2.hook "$pkgdir"/etc/pacman.d/hooks/paccache-2.hook
-	install -Dm0644 pacman-paccache-3.hook "$pkgdir"/etc/pacman.d/hooks/paccache-3.hook
 	install -Dm0644 pacman-systemd-boot.hook "$pkgdir"/etc/pacman.d/hooks/95-systemd-boot.hook
 	install -Dm0644 pacman-networkd-reload.hook "$pkgdir"/etc/pacman.d/hooks/networkd-reload.hook
 	install -Dm0644 pacman.conf "$pkgdir"/etc/pacman.conf

@@ -41,6 +41,7 @@ source=(
 	pacman-systemd-boot.hook
 	pacman-networkd-reload.hook
 	pacman.conf
+	makepkg-no-debug.conf
 
 	# shared
 	networkd-ether.network
@@ -258,6 +259,7 @@ package_base-system() {
 	install -Dm0644 pacman-systemd-boot.hook "$pkgdir"/etc/pacman.d/hooks/95-systemd-boot.hook
 	install -Dm0644 pacman-networkd-reload.hook "$pkgdir"/etc/pacman.d/hooks/networkd-reload.hook
 	install -Dm0644 pacman.conf "$pkgdir"/etc/pacman.conf
+	install -Dm0644 makepkg-no-debug.conf "$pkgdir"/etc/makepkg.conf.d/no-debug.conf
 }
 
 package_kahve-system() {

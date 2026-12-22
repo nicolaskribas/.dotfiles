@@ -4,7 +4,6 @@
     "defaultMode": "plan"
   },
   "model": "opusplan",
-  "showClearContextOnPlanAccept": true,
   "enableArtifact": false,
   "workflowKeywordTriggerEnabled": false,
   "enabledPlugins": {
@@ -26,14 +25,15 @@
     }
   },
   "modelSettings": {
-    "claude-opus-5-5": {
+    "claude-opus-5-6": {
       "effortLevel": "high"
     },
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
       "effortLevel": "high"
     }
   },
   "promptSuggestionEnabled": false,
+  "showClearContextOnPlanAccept": true,
   "theme": "auto",
   "switchModelsOnFlag": false,
   "fileCheckpointingEnabled": false

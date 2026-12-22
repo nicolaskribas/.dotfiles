@@ -36,5 +36,6 @@
   "showClearContextOnPlanAccept": true,
   "theme": "auto",
   "switchModelsOnFlag": false,
-  "fileCheckpointingEnabled": false
+  "fileCheckpointingEnabled": false,
+  "awaySummaryEnabled": false
 }

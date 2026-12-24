@@ -174,7 +174,7 @@ ZLE_SPACE_SUFFIX_CHARS='|&' # keep the space after a completion when typing | or
 
 autoload -Uz compinit
 compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
-zstyle ':completion:*' completer _complete _ignored _approximate
+zstyle ':completion:*' completer _complete _match _ignored _approximate
 zstyle ':completion:*:approximate*:*' original true # always offer original word alongside typo corrections
 zstyle -e ':completion:*:(approximate|correct):*' max-errors 'reply=("$(( ($#PREFIX+$#SUFFIX)/3 > 2 ? 2 : ($#PREFIX+$#SUFFIX)/3 )) numeric")'
 zstyle ':completion:*' matcher-list '' 'm:{[:lower:]}={[:upper:]}' '+l:|=* r:|=*' # exact, then smart-case, then substring completion
@@ -196,7 +196,6 @@ zstyle ':completion:*' special-dirs true          # complete . and .. (e.g. cd .
 zstyle ':completion:*' squeeze-slashes true       # treat // as / instead of /*/
 zstyle ':completion:*:*:*:*:commands' rehash true # automatically rehash $PATH when completing commands
 zstyle ':completion:*:functions' ignored-patterns '_*'
-zstyle ':completion:*:options' description yes
 zstyle ':completion:*:options' auto-description '%d'                # describe an option by its argument if it has no description
 zstyle ':completion:*:*:-subscript-:*' tag-order indexes parameters # complete array indexes before variable names
 zstyle ':completion:*:(rm|kill|diff):*' ignore-line other           # omit arguments already on the command line

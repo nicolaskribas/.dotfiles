@@ -84,8 +84,8 @@ setopt hist_find_no_dups       # do not display duplicates of a line previously 
 
 # --- Key Bindings ---
 zmodload zsh/complist
-bindkey -v    # use vi keymap
-KEYTIMEOUT=1  # reduce time waited reading multi-character key bindings (fixes escape delay when exiting insert mode)
+bindkey -v   # use vi keymap
+KEYTIMEOUT=1 # reduce time waited reading multi-character key bindings (fixes escape delay when exiting insert mode)
 WORDCHARS=_  # match neovim's iskeyword ([A-Za-z0-9_]) so ^w stops at path/flag separators
 
 bindkey -M viins '^?' backward-delete-char # backspace, this is mapped to vi-backward-delete-char by default
@@ -94,73 +94,33 @@ bindkey -M viins '^w' backward-kill-word   # this is mapped to vi-backward-kill-
 bindkey -M viins '^u' backward-kill-line   # this is mapped to vi-kill-line by default
 bindkey -M viins '^q' push-line-or-edit    # stash current line for next prompt, or pull PS2 into PS1
 bindkey -M vicmd '^q' push-line-or-edit
-bindkey -M viins ' ' magic-space           # expand history references (!!, !$) inline on space
+bindkey -M viins ' ' magic-space # expand history references (!!, !$) inline on space
 
 autoload -Uz up-line-or-beginning-search && zle -N up-line-or-beginning-search
 autoload -Uz down-line-or-beginning-search && zle -N down-line-or-beginning-search
+bindkey -M viins '^p' up-line-or-beginning-search   # same as up
+bindkey -M viins '^n' down-line-or-beginning-search # same as down
 
-if [[ -n $terminfo[kcuu1] ]]; then # up
-	bindkey -M viins "$terminfo[kcuu1]" up-line-or-beginning-search
-	bindkey -M vicmd "$terminfo[kcuu1]" up-line-or-beginning-search
-fi
-
-if [[ -n $terminfo[kcud1] ]]; then # down
-	bindkey -M viins "$terminfo[kcud1]" down-line-or-beginning-search
-	bindkey -M vicmd "$terminfo[kcud1]" down-line-or-beginning-search
-fi
-
-if [[ -n $terminfo[kcub1] ]]; then # left
-	bindkey -M viins "$terminfo[kcub1]" backward-char
-fi
-
-if [[ -n $terminfo[kcuf1] ]]; then # right
-	bindkey -M viins "$terminfo[kcuf1]" forward-char
-fi
-
-if [[ -n $terminfo[kLFT5] ]]; then # ctrl-left
-	bindkey -M viins "$terminfo[kLFT5]" backward-word
-	bindkey -M vicmd "$terminfo[kLFT5]" backward-word
-fi
-
-if [[ -n $terminfo[kRIT5] ]]; then # ctrl-right
-	bindkey -M viins "$terminfo[kRIT5]" forward-word
-	bindkey -M vicmd "$terminfo[kRIT5]" forward-word
-fi
-
-if [[ -n $terminfo[kcbt] ]]; then # shift-tab
-	bindkey -M viins "$terminfo[kcbt]" reverse-menu-complete
-	bindkey -M menuselect "$terminfo[kcbt]" reverse-menu-complete
-fi
-
-if [[ -n $terminfo[khome] ]]; then # home
-	bindkey -M viins "$terminfo[khome]" vi-beginning-of-line
-	bindkey -M vicmd "$terminfo[khome]" vi-beginning-of-line
-fi
-
-if [[ -n $terminfo[kend] ]]; then # end
-	bindkey -M viins "$terminfo[kend]" vi-end-of-line
-	bindkey -M vicmd "$terminfo[kend]" vi-end-of-line
-fi
-
-if [[ -n $terminfo[kich1] ]]; then # insert
-	bindkey -M viins "$terminfo[kich1]" overwrite-mode
-	bindkey -M vicmd "$terminfo[kich1]" vi-insert
-fi
-
-if [[ -n $terminfo[kdch1] ]]; then # delete
-	bindkey -M viins "$terminfo[kdch1]" delete-char
-	bindkey -M vicmd "$terminfo[kdch1]" vi-delete-char
-fi
-
-if [[ -n $terminfo[kpp] ]]; then # page up
-	bindkey -M viins "$terminfo[kpp]" beginning-of-buffer-or-history
-	bindkey -M vicmd "$terminfo[kpp]" beginning-of-buffer-or-history
-fi
-
-if [[ -n $terminfo[knp] ]]; then # page down
-	bindkey -M viins "$terminfo[knp]" end-of-buffer-or-history
-	bindkey -M vicmd "$terminfo[knp]" end-of-buffer-or-history
-fi
+# bind a terminfo key in the given keymaps, if the terminal has it
+_bind() {
+	local map
+	for map in ${@:3}; do [[ -n $terminfo[$1] ]] && bindkey -M $map "$terminfo[$1]" $2; done
+}
+_bind kcuu1 up-line-or-beginning-search viins vicmd   # up
+_bind kcud1 down-line-or-beginning-search viins vicmd # down
+_bind kcub1 backward-char viins                       # left
+_bind kcuf1 forward-char viins                        # right
+_bind kLFT5 backward-word viins vicmd                 # ctrl-left
+_bind kRIT5 forward-word viins vicmd                  # ctrl-right
+_bind kcbt reverse-menu-complete viins menuselect     # shift-tab
+_bind khome vi-beginning-of-line viins vicmd          # home
+_bind kend vi-end-of-line viins vicmd                 # end
+_bind kich1 overwrite-mode viins                      # insert
+_bind kich1 vi-insert vicmd                           # insert
+_bind kdch1 delete-char viins                         # delete
+_bind kdch1 vi-delete-char vicmd                      # delete
+_bind kpp beginning-of-buffer-or-history viins vicmd  # page up
+_bind knp end-of-buffer-or-history viins vicmd        # page down
 
 # completion menu
 bindkey -M menuselect '^[' vi-cmd-mode                   # esc: keep the selection and go to normal mode (unbound, it waited for and swallowed the next key)
@@ -168,6 +128,8 @@ bindkey -M menuselect '^y' accept-line                   # accept the match (lik
 bindkey -M menuselect '^e' send-break                    # cancel, restoring the command line from before the menu
 bindkey -M menuselect '^o' accept-and-infer-next-history # accept directory and immediately open menu inside it
 bindkey -M menuselect '^ ' accept-and-menu-complete      # insert match and stay in menu to pick more items
+bindkey -M menuselect '^n' menu-complete                 # next match
+bindkey -M menuselect '^p' reverse-menu-complete         # previous match
 
 autoload -Uz edit-command-line && zle -N edit-command-line
 bindkey -M vicmd '^v' edit-command-line
@@ -187,20 +149,31 @@ zle -N vi-yank-eol _vi_yank_clip
 bindkey -M vicmd 'Y' vi-yank-eol # yank to end of line, like neovim's Y
 bindkey -M visual 'Y' vi-yank
 
+# vi text objects for quotes and brackets: ci" da( vi{
+autoload -U select-quoted
+zle -N select-quoted
+for m in visual viopp; do
+	for c in {a,i}{\',\",\`}; do
+		bindkey -M $m $c select-quoted
+	done
+done
+autoload -U select-bracketed
+zle -N select-bracketed
+for m in visual viopp; do
+	for c in {a,i}${(s..)^:-'()[]{}<>bB'}; do
+		bindkey -M $m $c select-bracketed
+	done
+done
+
 # --- Completion ---
-setopt no_list_ambiguous # in a single tab press: insert unambiguous prefix then show comp list
-setopt complete_in_word  # do not jump to end of the word before completing
-setopt always_to_end     # move cursor to end of word after full completion inside a word
-setopt list_packed       # pack the completion list by using columns with different widths
+setopt no_list_ambiguous    # in a single tab press: insert unambiguous prefix then show comp list
+setopt complete_in_word     # do not jump to end of the word before completing
+setopt always_to_end        # move cursor to end of word after full completion inside a word
+setopt list_packed          # pack the completion list by using columns with different widths
+ZLE_SPACE_SUFFIX_CHARS='|&' # keep the space after a completion when typing | or &
 
 autoload -Uz compinit
-() {
-	if [[ -s $1(#qNmh-24) ]]; then
-		compinit -C -d "$1"
-	else
-		compinit -d "$1" && touch -- "$1" && zcompile -UR -- "$1"
-	fi
-} "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
+compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
 zstyle ':completion:*' completer _complete _ignored _approximate
 zstyle ':completion:*:approximate*:*' original true # always offer original word alongside typo corrections
 zstyle -e ':completion:*:(approximate|correct):*' max-errors 'reply=("$(( ($#PREFIX+$#SUFFIX)/3 > 2 ? 2 : ($#PREFIX+$#SUFFIX)/3 )) numeric")'
@@ -208,8 +181,8 @@ zstyle ':completion:*' matcher-list '' 'm:{[:lower:]}={[:upper:]}' '+l:|=* r:|=*
 zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zcompcache"
 
-zstyle ':completion:*' menu select                                        # select on the second tab
-zstyle ':completion:*' select-prompt '%F{yellow}%M%f'                     # position in the menu (match/total) when it doesn't fit the screen
+zstyle ':completion:*' menu select                    # select on the second tab
+zstyle ':completion:*' select-prompt '%F{yellow}%M%f' # position in the menu (match/total) when it doesn't fit the screen
 zstyle ':completion:*:default' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' list-dirs-first true                               # match ls --group-directories-first
 zstyle ':completion:*' group-name ''                                      # group completions by type
@@ -218,11 +191,13 @@ zstyle ':completion:*:corrections' format '%F{yellow}%d (errors: %e)%f'   # _app
 zstyle ':completion:*:messages' format '%F{yellow}%d%f'
 zstyle ':completion:*:warnings' format '%F{red}No matches for%f %d'
 
-zstyle ':completion:*' single-ignored show                          # display a lone ignored match without auto-inserting it
-zstyle ':completion:*' special-dirs true                            # complete . and .. (e.g. cd ..<TAB> -> cd ../)
-zstyle ':completion:*' squeeze-slashes true                         # treat // as / instead of /*/
-zstyle ':completion:*:*:*:*:commands' rehash true                   # automatically rehash $PATH when completing commands
+zstyle ':completion:*' single-ignored show        # display a lone ignored match without auto-inserting it
+zstyle ':completion:*' special-dirs true          # complete . and .. (e.g. cd ..<TAB> -> cd ../)
+zstyle ':completion:*' squeeze-slashes true       # treat // as / instead of /*/
+zstyle ':completion:*:*:*:*:commands' rehash true # automatically rehash $PATH when completing commands
 zstyle ':completion:*:functions' ignored-patterns '_*'
+zstyle ':completion:*:options' description yes
+zstyle ':completion:*:options' auto-description '%d'                # describe an option by its argument if it has no description
 zstyle ':completion:*:*:-subscript-:*' tag-order indexes parameters # complete array indexes before variable names
 zstyle ':completion:*:(rm|kill|diff):*' ignore-line other           # omit arguments already on the command line
 
@@ -236,8 +211,8 @@ zstyle ':completion:*:*:kill:*' force-list always # always show process table ev
 zstyle ':completion:*:*:*:*:processes' command 'ps -u $EUID -o pid,tty,stat,args -ww'
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 
-zstyle ':completion:*:manuals' separate-sections true # group man pages by section
-zstyle ':completion:*:manuals.*' insert-sections true # insert section number when completing a section-grouped page
+zstyle ':completion:*:manuals' separate-sections true     # group man pages by section
+zstyle ':completion:*:manuals.(^1*)' insert-sections true # insert the section number for pages outside section 1
 
 # --- Cursor and Application Mode ---
 _zle_line_init() {
@@ -282,7 +257,7 @@ RPROMPT+='${_exec_timer_formatted:+%(1l. .)$_exec_timer_formatted}' # elapsed ti
 RPROMPT+='%(?..%(1l. .)%B?%b%F{red}%?$_exit_signal%f)'              # return code, plus signal name when one killed the command (130|INT)
 
 PROMPT=$'%{\e]133;P;k=i\a%}'$PROMPT$'%{\e]133;B\a%}'   # mark primary prompt start/end
-PROMPT2=$'%{\e]133;P;k=s\a%}'$PROMPT2$'%{\e]133;B\a%}' # mark secondary prompt start/end (OSC-133;P;k=s/B)
+PROMPT2=$'%{\e]133;P;k=s\a%}%_> %{\e]133;B\a%}'        # mark secondary prompt start/end (OSC-133;P;k=s/B)
 RPROMPT=$'%{\e]133;P;k=r\a%}'$RPROMPT$'%{\e]133;B\a%}' # mark right prompt start/end (OSC-133;P;k=r)
 
 zmodload zsh/datetime zsh/system
@@ -348,9 +323,15 @@ _report_cwd() {
 
 _vcs_info_start() {
 	_vcs_info_cancel
-	[[ -o zle ]] || { vcs_info; return; }
+	[[ -o zle ]] || {
+		vcs_info
+		return
+	}
 
-	exec {_vcs_info_fd}< <(GIT_OPTIONAL_LOCKS=0 vcs_info; print -r -- "$vcs_info_msg_0_") || return
+	exec {_vcs_info_fd}< <(
+		GIT_OPTIONAL_LOCKS=0 vcs_info
+		print -r -- "$vcs_info_msg_0_"
+	) || return
 	_vcs_info_pid=$sysparams[procsubstpid]
 	zle -F "$_vcs_info_fd" _vcs_info_done || _vcs_info_cancel
 }

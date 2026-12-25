@@ -1,0 +1,11 @@
+# opens windows in the running Ghostty service: its own entry starts a new process for -e
+[Desktop Entry]
+Type=Application
+Name=Ghostty window
+NoDisplay=true
+Categories=System;TerminalEmulator;
+TryExec=ghostty
+Exec=ghostty +new-window
+X-TerminalArgExec=-e
+X-TerminalArgTitle=--title=
+X-TerminalArgDir=--working-directory=

@@ -9,7 +9,7 @@ message/rfc822=org.mozilla.thunderbird.desktop
 
 application/pdf=org.gnome.Papers.desktop
 
-text/plain=nvim.desktop
+text/plain=org.neovim.nvim.desktop
 text/html=org.mozilla.firefox.desktop
 
 image/jpeg=org.gnome.Loupe.desktop

@@ -22,6 +22,7 @@ set $notify_progress xargs --no-run-if-empty -I{} notify-send --category=system 
 set $player_prev playerctl --player=playerctld previous
 set $player_next playerctl --player=playerctld next
 set $player_play_pause playerctl --player=playerctld play-pause
+set $player_pause playerctl --player=playerctld pause
 set $mic_mute wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 set $get_volume wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print /MUTED/ ? 0 : $2*100}'
 set $volume_toggle wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && $get_volume | $notify_progress Volume
@@ -49,7 +50,7 @@ bindsym XF86MonBrightnessDown exec $brightness_down
 bindsym XF86MonBrightnessUp exec $brightness_up
 bindsym --locked XF86AudioPrev exec $player_prev
 bindsym --locked XF86AudioPlay exec $player_play_pause
-bindsym --locked XF86AudioPause exec $player_play_pause
+bindsym --locked XF86AudioPause exec $player_pause
 bindsym --locked XF86AudioNext exec $player_next
 bindsym XF86Calculator exec uwsm-app -- org.gnome.Calculator.desktop
 bindsym $mod+Shift+p exec slurp | grim -g - - | swappy -f -

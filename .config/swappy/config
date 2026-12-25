@@ -1,0 +1,3 @@
+[Default]
+save_dir=$HOME/pictures/screenshots
+early_exit=true

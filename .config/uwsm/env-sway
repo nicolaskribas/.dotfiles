@@ -1,3 +1,5 @@
 export SSH_ASKPASS=lxqt-openssh-askpass
 export QT_QPA_PLATFORMTHEME=gtk3
+# GTK4 leaves dead keys and Compose to an input method on Wayland
+export GTK_IM_MODULE=simple
 export XDG_SESSION_CLASS=user

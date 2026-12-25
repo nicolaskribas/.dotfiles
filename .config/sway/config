@@ -17,8 +17,6 @@ set $ws8 8:8
 set $ws9 9:9
 set $ws10 10:10
 set $toggle_bar pkill --signal SIGUSR1 --euid "$USER" --exact waybar
-set $menu wmenu -i -f "system-ui 11" -N 222222 -n 888888 -M 285577 -m ffffff -S 285577 -s ffffff
-set $launch j4-dmenu-desktop --display-binary-base --dmenu='$menu -l 10 -p launch' --term-mode custom --term="ghostty +new-window --title={name} -e {cmdline@}" --wrapper 'uwsm-app --'
 set $notify_progress xargs --no-run-if-empty -I{} notify-send --category=system --expire-time=1000 --hint=string:x-canonical-private-synchronous:progress --hint=int:value:{}
 # selecting playerctld makes D-Bus start it on first use
 set $player_prev playerctl --player=playerctld previous
@@ -41,8 +39,8 @@ set $brightness_up brightnessctl --machine-readable --min-value=300 --exponent=1
 bindsym $mod+Return exec $term
 bindsym $mod+Shift+Return exec $term_float
 bindsym $mod+p exec $term_float -e clipselect
-bindsym $mod+d exec $launch
-bindsym $mod+u exec uuctl $menu -l 10 -p
+bindsym $mod+d exec fuzzel
+bindsym $mod+u exec uuctl fuzzel --dmenu --no-run-if-empty --width=100 -p
 bindsym $mod+o exec $toggle_bar
 bindsym $mod+n exec makoctl mode | grep --quiet --line-regexp dnd || makoctl dismiss
 bindsym $mod+Shift+n exec makoctl mode | grep --quiet --line-regexp dnd || makoctl restore

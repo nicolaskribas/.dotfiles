@@ -85,7 +85,7 @@ package_base-system() {
 
 		# sway session
 		uwsm sway sway-contrib swaybg swayidle swaylock
-		waybar j4-dmenu-desktop wmenu
+		waybar fuzzel
 		brightnessctl playerctl mako slurp grim swappy
 		xdg-desktop-portal-gtk xdg-desktop-portal-wlr
 		libnotify cliphist

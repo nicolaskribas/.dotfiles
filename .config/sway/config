@@ -211,11 +211,11 @@ output * max_render_time 4
 
 
 # --- Includes ---
-include /etc/sway/config.d/*
 include '$(uname -n)'
 
 
 # --- Execs ---
+exec uwsm finalize
 exec_always kanshictl reload
 
 

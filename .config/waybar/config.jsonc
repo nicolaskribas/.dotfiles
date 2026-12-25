@@ -88,7 +88,6 @@
 		"format-disabled": "󰈂",
 		"tooltip-format": "Interface: {ifname}\nIP/CIDR: {ipaddr}/{cidr}",
 		"tooltip-format-disconnected": "Disconnected\nInterface: {ifname}",
-		// "on-click-right": launch networkctl edit or something
 	},
 	"network#wlan": {
 		"interface": "wl*",

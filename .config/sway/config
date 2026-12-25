@@ -47,11 +47,6 @@ bindsym --locked XF86AudioRaiseVolume exec $volume_up
 bindsym XF86AudioMicMute exec $mic_mute
 bindsym XF86MonBrightnessDown exec $brightness_down
 bindsym XF86MonBrightnessUp exec $brightness_up
-# bindsym XF86Display
-# bindsym XF86WLAN (systemd-logind handles this by default)
-# bindsym XF86Messenger
-# bindsym XF86Go
-# bindsym XF86Search
 bindsym --locked XF86AudioPrev exec $player_prev
 bindsym --locked XF86AudioPlay exec $player_play_pause
 bindsym --locked XF86AudioNext exec $player_next

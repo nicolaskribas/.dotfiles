@@ -1,4 +1,5 @@
 export SSH_ASKPASS=lxqt-openssh-askpass
+# Qt apps follow the GTK theme through a plugin qt6-base already ships
 export QT_QPA_PLATFORMTHEME=gtk3
 # GTK4 leaves dead keys and Compose to an input method on Wayland
 export GTK_IM_MODULE=simple

@@ -192,12 +192,6 @@ input type:keyboard {
 
 # --- Output ---
 # List output names: swaymsg -t get_outputs
-# output <name> {
-#     mode 1920x1080@60Hz # set resolution and refresh rate
-#     scale 1.5           # 150% scale
-#     transform 90        # 90° rotation
-#     disable
-# }
 output * bg bg.jpeg fill
 output * max_render_time 4
 

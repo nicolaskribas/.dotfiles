@@ -4,7 +4,7 @@ sort=+time
 anchor=top-center
 
 # --- Binding ---
-on-button-middle=exec makoctl menu -n "$id" -- fuzzel --dmenu
+on-button-middle=exec makoctl menu -n "$id" -- fuzzel --dmenu --prompt='action '
 
 # --- Style ---
 font=system-ui 10

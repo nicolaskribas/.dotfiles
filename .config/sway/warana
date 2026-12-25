@@ -4,6 +4,16 @@ set $hdmi HDMI-A-1
 bindswitch --reload --locked lid:on output $laptop disable
 bindswitch --reload --locked lid:off output $laptop enable
 
+set $display_mode '<u>E</u>xtended <u>A</u>bove E<u>x</u>ternal'
+mode --pango_markup $display_mode {
+	bindsym e mode default, exec kanshictl switch extended
+	bindsym a mode default, exec kanshictl switch above
+	bindsym x mode default, exec kanshictl switch external
+	bindsym Return mode default
+	bindsym Escape mode default
+}
+bindsym $mod+m mode $display_mode
+
 workspace $ws1 output $hdmi $laptop
 workspace $ws2 output $hdmi $laptop
 workspace $ws3 output $hdmi $laptop

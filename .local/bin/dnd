@@ -10,8 +10,16 @@ stop)
 toggle)
 	makoctl mode -t dnd >/dev/null
 	;;
+status)
+	modes=$(makoctl mode)
+	icon=󰂚
+	echo "$modes" | grep -qx dnd && icon=󰂛
+	tooltip=$(echo "$modes" | awk '{printf "%s%s", sep, $0; sep = "\\n"}')
+	printf '{"text": "%s", "tooltip": "mako mode:\\n%s"}\n' "$icon" "$tooltip"
+	exit
+	;;
 *)
-	echo "usage: $0 {start|stop|toggle}"
+	echo "usage: $0 {start|stop|toggle|status}"
 	exit 1
 	;;
 esac

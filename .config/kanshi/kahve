@@ -1,8 +1,19 @@
 output DP-1 {
 	scale 1
+	position 0,0
 	alias $primary
+}
+
+output DVI-D-1 {
+	position 1920,430
+	alias $secondary
 }
 
 profile single {
 	output $primary enable
+}
+
+profile dual {
+	output $primary enable
+	output $secondary enable
 }

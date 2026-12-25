@@ -28,7 +28,7 @@ set $player_stop playerctl --player=playerctld stop
 set $player_shift playerctld shift
 set $player_unshift playerctld unshift
 set $mic_mute wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
-set $get_volume wpctl get-volume @DEFAULT_AUDIO_SINK@ | sed 's/[^0-9]//g'
+set $get_volume wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print /MUTED/ ? 0 : $2*100}'
 set $volume_toggle wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && $get_volume | $notify_progress Volume
 set $volume_down wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%- && $get_volume | $notify_progress Volume
 set $volume_up wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+ --limit 1.0 && $get_volume | $notify_progress Volume

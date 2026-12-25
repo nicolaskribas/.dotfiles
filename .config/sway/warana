@@ -6,9 +6,9 @@ bindswitch --reload --locked lid:off output $laptop enable
 
 set $display_mode '<u>E</u>xtended <u>A</u>bove E<u>x</u>ternal'
 mode --pango_markup $display_mode {
-	bindsym e mode default, exec kanshictl switch extended
-	bindsym a mode default, exec kanshictl switch above
-	bindsym x mode default, exec kanshictl switch external
+	bindsym e mode default, exec kanshictl switch extended || notify-send --category=system --expire-time=3000 'Monitor layout not available'
+	bindsym a mode default, exec kanshictl switch above || notify-send --category=system --expire-time=3000 'Monitor layout not available'
+	bindsym x mode default, exec kanshictl switch external || notify-send --category=system --expire-time=3000 'Monitor layout not available'
 	bindsym Return mode default
 	bindsym Escape mode default
 }

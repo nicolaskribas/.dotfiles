@@ -23,8 +23,9 @@
 	defaultBranch = main
 [diff]
 	algorithm = histogram
-	colorMoved = plain
+	colorMoved = dimmed-zebra
 	mnemonicPrefix = true
+	colorMovedWS = allow-indentation-change
 [commit]
 	verbose = true
 [column]

@@ -13,6 +13,7 @@ opt.title = true
 opt.cursorline = true
 opt.colorcolumn = "+1"
 opt.mouse = "a"
+opt.mousescroll = "ver:1" -- the terminal already sends 3 wheel events per notch
 opt.undofile = true -- save undo history between sessions
 opt.virtualedit = "block" -- allow placing the cursor where no character exist when in visual block
 opt.ignorecase = true

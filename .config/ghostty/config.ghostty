@@ -17,6 +17,11 @@ bell-features = no-title
 
 quit-after-last-window-closed = false
 
-# Send 1 SGR wheel event per discrete mouse notch so TUI apps (tmux, nvim, less)
-# don't compound it with their own 3-line step; remove if ghostty-org/ghostty#14060 lands.
-mouse-scroll-multiplier = precision:1,discrete:1
+# mouse-scroll-multiplier stays at its default (discrete:3) so Ghostty's own
+# scrollback moves 3 lines per notch. It also sends 3 wheel events per notch to
+# programs, so Neovim and tmux are set to scroll 1 line per event.
+# If Ghostty ever sends 1 event per notch, set those back to 3 lines (and less
+# to --wheel-lines=3).
+# To track whether this is being worked on:
+#   https://github.com/ghostty-org/ghostty/discussions/3955
+#   https://github.com/ghostty-org/ghostty/discussions/9966

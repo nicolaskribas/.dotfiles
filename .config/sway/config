@@ -18,7 +18,6 @@ set $ws9 9:9
 set $ws10 10:10
 set $toggle_bar pkill --signal SIGUSR1 --euid "$USER" --exact waybar
 set $notify_progress xargs --no-run-if-empty -I{} notify-send --category=system --expire-time=1000 --hint=string:x-canonical-private-synchronous:progress --hint=int:value:{}
-# selecting playerctld makes D-Bus start it on first use
 set $player_prev playerctl --player=playerctld previous
 set $player_next playerctl --player=playerctld next
 set $player_play_pause playerctl --player=playerctld play-pause
@@ -203,6 +202,7 @@ include '$(uname -n)'
 # --- Execs ---
 exec uwsm finalize
 exec_always kanshictl reload
+exec playerctld daemon
 
 
 xwayland disable
